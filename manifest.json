@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MirOne \u2014 Connected Ecosystem",
+  "short_name": "MirOne",
+  "description": "Discover and launch the apps in the MirOne ecosystem.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
