@@ -295,13 +295,22 @@
     body[data-accent="amber"]{--accent:#bd842d;--accent2:#e2b65f;--accent-soft:rgba(189,132,45,.16)}
     body[data-corners="soft"]{--radius:16px}body[data-corners="balanced"]{--radius:25px}body[data-corners="rounded"]{--radius:34px}
     body[data-ui-density="compact"] .app-card{padding:13px;gap:9px}body[data-ui-density="compact"] .setting-row{padding-top:8px;padding-bottom:8px}body[data-ui-density="comfortable"] .app-card{padding:18px}
-    body[data-layout="grid"] .app-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:14px}
-    body[data-layout="grid"] .app-card{aspect-ratio:1/1;min-height:0;flex-direction:column;align-items:stretch;padding:16px}
+    body[data-layout="grid"] .app-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:var(--app-card-gap,14px)}
+    body[data-layout="grid"] .app-card{aspect-ratio:1/1;min-height:0;flex-direction:column;align-items:stretch;padding:16px;border-radius:var(--app-card-radius,24px)}
     body[data-layout="grid"] .app-card-main{flex:1;min-height:0;flex-direction:column;align-items:flex-start;gap:10px}
     body[data-layout="grid"] .app-card-copy p{min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     body[data-layout="grid"] .app-card-actions{margin-top:auto;flex-direction:row;align-items:center}
-    body[data-layout="list"] .app-grid{grid-template-columns:1fr}
-    body[data-layout="list"] .app-card{aspect-ratio:auto;min-height:116px;display:flex;flex-direction:row;align-items:center;gap:16px;padding:15px 18px}
+    .app-card .app-icon{width:var(--app-icon-size,50px);height:var(--app-icon-size,50px)}
+    body.high-contrast{--muted:color-mix(in srgb,var(--text) 78%,var(--bg));--line:color-mix(in srgb,var(--text) 28%,transparent);--line-strong:color-mix(in srgb,var(--text) 45%,transparent)}
+    body[data-text-scale="0.92"] .app-card p,body[data-text-scale="0.92"] .settings-desc{font-size:calc(1em * .92)}
+    body[data-text-scale="1.08"] .app-card p,body[data-text-scale="1.08"] .settings-desc{font-size:calc(1em * 1.08)}
+    body[data-text-scale="1.16"] .app-card p,body[data-text-scale="1.16"] .settings-desc{font-size:calc(1em * 1.16)}
+    .detail-bottom-bar{left:50%;right:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),760px);padding:10px 12px;border:1px solid var(--line-strong);border-radius:20px;box-shadow:0 14px 42px rgba(15,25,45,.18);background:var(--panel-strong)}
+    .app-detail-screen{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+    .detail-open-button{min-width:155px}
+    @media(max-width:520px){.detail-bottom-bar{width:calc(100% - 22px);gap:8px;padding:9px}.detail-bottom-label span{font-size:9px}.detail-open-button{min-width:122px;min-height:46px}}
+    body[data-layout="list"] .app-grid{grid-template-columns:1fr;gap:var(--app-card-gap,14px)}
+    body[data-layout="list"] .app-card{aspect-ratio:auto;min-height:116px;display:flex;flex-direction:row;align-items:center;gap:16px;padding:15px 18px;border-radius:var(--app-card-radius,24px)}
     body[data-layout="list"] .app-card-main{flex-direction:row;align-items:center;gap:15px;flex:1}
     body[data-layout="list"] .app-card-copy{flex:1}
     body[data-layout="list"] .app-card-actions{margin:0;flex:0 0 auto;flex-direction:row;align-items:center}
@@ -390,7 +399,12 @@
           <section class="glass-card settings-card"><h3>Appearance themes</h3><p class="settings-desc">Choose any complete colour atmosphere. All 18 themes work with every appearance and background control.</p><div class="theme-grid" id="themeGrid"></div>
             <div class="setting-row simple-mode-row"><div class="setting-info"><strong>Simple Mode</strong><span>Use a clean, quiet background and pause decorative effects without changing your selected theme.</span></div><label class="switch"><input type="checkbox" id="simpleMode"><span class="switch-track"></span></label></div>
           </section>
-          <section class="glass-card settings-card"><h3>App card layout</h3><p class="settings-desc">Switch the catalogue between the current square cards and Play Store-style app rows.</p><div class="layout-choice-grid" id="layoutChoices"><button type="button" class="layout-choice" data-layout-choice="grid" aria-pressed="true"><span class="layout-demo layout-demo-grid"><i></i><i></i><i></i><i></i></span><strong>Square cards</strong><small>Current grid layout</small></button><button type="button" class="layout-choice" data-layout-choice="list" aria-pressed="false"><span class="layout-demo layout-demo-list"><i></i><i></i><i></i></span><strong>Play Store rectangles</strong><small>Horizontal app listings</small></button></div></section>
+          <section class="glass-card settings-card"><h3>App card layout</h3><p class="settings-desc">Choose how apps are displayed in the catalogue.</p><div class="layout-choice-grid" id="layoutChoices"><button type="button" class="layout-choice" data-layout-choice="grid" aria-pressed="true"><span class="layout-demo layout-demo-grid"><i></i><i></i><i></i><i></i></span><strong>Square cards</strong><small>Compact tile layout</small></button><button type="button" class="layout-choice" data-layout-choice="list" aria-pressed="false"><span class="layout-demo layout-demo-list"><i></i><i></i><i></i></span><strong>Rectangle cards</strong><small>Wide horizontal layout</small></button></div></section>
+          <section class="glass-card settings-card"><h3>Card customisation</h3><p class="settings-desc">Fine-tune app card proportions and spacing.</p>
+            <div class="setting-row"><div class="setting-info"><strong>App icon size</strong><span>Adjust the icon size inside catalogue cards.</span></div><select id="cardIconSize"><option value="42">Small</option><option value="50">Medium</option><option value="58">Large</option><option value="66">Extra large</option></select></div>
+            <div class="setting-row"><div class="setting-info"><strong>Card spacing</strong><span>Choose the gap between app cards.</span></div><select id="cardSpacing"><option value="8">Tight</option><option value="14">Comfortable</option><option value="20">Spacious</option><option value="26">Extra spacious</option></select></div>
+            <div class="setting-row"><div class="setting-info"><strong>Card roundness</strong><span>Set the corner shape of app cards.</span></div><select id="cardRoundness"><option value="16">Subtle</option><option value="24">Rounded</option><option value="32">Extra rounded</option></select></div>
+          </section>
           <section class="glass-card settings-card"><h3>Glass interface</h3><p class="settings-desc">Tune the frosted surfaces throughout the experience.</p>
             <div class="setting-row"><div class="setting-info"><strong>Glass intensity</strong><span>Control blur strength behind cards and panels.</span></div><select id="blurSelect" aria-label="Glass intensity"><option value="high">High blur</option><option value="balanced">Balanced</option><option value="soft">Soft</option><option value="off">Off</option></select></div>
             <div class="setting-row"><div class="setting-info"><strong>Accent colour</strong><span>Use the theme accent or choose a separate highlight colour.</span></div><select id="accentSelect" aria-label="Accent colour"><option value="theme">Match theme</option><option value="blue">Blue</option><option value="mint">Mint</option><option value="violet">Violet</option><option value="coral">Coral</option><option value="amber">Amber</option></select></div><div class="setting-row"><div class="setting-info"><strong>Card corner style</strong><span>Choose softer or more rounded surfaces.</span></div><select id="cornerStyleSelect" aria-label="Card corner style"><option value="soft">Soft</option><option value="balanced">Balanced</option><option value="rounded">Extra rounded</option></select></div><div class="setting-row"><div class="setting-info"><strong>Interface density</strong><span>Adjust app cards and controls for more space or a compact view.</span></div><select id="uiDensitySelect" aria-label="Interface density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div><div class="setting-row"><div class="setting-info"><strong>Glass reflections</strong><span>Subtle light reflections over glass surfaces.</span></div><label class="switch"><input type="checkbox" id="glassReflection"><span class="switch-track"></span></label></div>
@@ -422,10 +436,16 @@
             <div class="setting-row"><div class="setting-info"><strong>Motion effects</strong><span>Turn off interface animation for a calmer experience.</span></div><label class="switch"><input type="checkbox" id="motionEnabled" checked><span class="switch-track"></span></label></div>
             <div class="setting-row"><div class="setting-info"><strong>Haptic feedback</strong><span>Use vibration when supported by the device.</span></div><label class="switch"><input type="checkbox" id="haptics"><span class="switch-track"></span></label></div>
           </section>
+          <section class="glass-card settings-card"><h3>Accessibility and navigation</h3><p class="settings-desc">Make MirOne easier to read and remember your browsing position.</p>
+            <div class="setting-row"><div class="setting-info"><strong>Text size</strong><span>Increase or reduce interface text.</span></div><select id="textScale"><option value="0.92">Small</option><option value="1">Default</option><option value="1.08">Large</option><option value="1.16">Extra large</option></select></div>
+            <div class="setting-row"><div class="setting-info"><strong>High contrast</strong><span>Strengthen borders and muted text for readability.</span></div><label class="switch"><input type="checkbox" id="highContrast"><span class="switch-track"></span></label></div>
+            <div class="setting-row"><div class="setting-info"><strong>Remember last tab</strong><span>Return to the last section when MirOne opens again.</span></div><label class="switch"><input type="checkbox" id="rememberTab"><span class="switch-track"></span></label></div>
+          </section>
           <section class="glass-card settings-card"><h3>Data and preferences</h3><p class="settings-desc">Your favourites, recent apps and preferences stay in this browser.</p>
             <div class="setting-row"><div class="setting-info"><strong>Export MirOne settings</strong><span>Download a JSON backup of favourites and display preferences.</span></div><button class="soft-button" id="exportData">Export</button></div>
             <div class="setting-row"><div class="setting-info"><strong>Reset appearance</strong><span>Restore Light theme and default visual effects.</span></div><button class="soft-button" id="resetAppearance">Reset</button></div>
             <div class="setting-row"><div class="setting-info"><strong>Clear recent apps</strong><span>Remove the local recently opened list.</span></div><button class="soft-button" id="clearRecent">Clear</button></div>
+            <div class="setting-row"><div class="setting-info"><strong>Reset all preferences</strong><span>Restore all display and behaviour settings to their defaults.</span></div><button class="soft-button" id="resetAllPrefs">Reset all</button></div>
           </section>
         </div>
       </section>
@@ -439,7 +459,7 @@
           <section class="glass-card about-card"><h3>The ecosystem catalogue</h3><p>MirOne currently lists 16 experiences, including file management, camera, compass, flashlight and clock utilities alongside its original apps. The catalogue is grouped by purpose so related tools are easier to discover.</p></section>
           <section class="glass-card about-card"><h3>How Explore works</h3><p>Search by app name, category, feature or the task you want to complete. Open an app's detail page to read its overview, see key features, browse screenshots and find its official destination link.</p></section>
           <section class="glass-card about-card"><h3>Ask UtiliX · App Finder</h3><p>Ask UtiliX has one focused job: recommend the best fit from the MirOne app catalogue based on what you want to do. It uses local keyword and intent matching, can suggest alternatives, and explains when the catalogue does not contain a suitable app. It is not a general-purpose chatbot and does not call an external AI service.</p></section>
-          <section class="glass-card about-card"><h3>Personalisation</h3><p>Choose from 12 complete colour themes, switch between square and Play Store-style app layouts, adjust glass intensity and control background effects. Simple Mode reduces visual movement and decoration while keeping your selected theme and the main app features.</p></section>
+          <section class="glass-card about-card"><h3>Personalisation</h3><p>Choose from 18 complete colour themes, switch between square and rectangle app layouts, adjust glass intensity and control background effects. Simple Mode reduces visual movement and decoration while keeping your selected theme and the main app features.</p></section>
           <section class="glass-card about-card"><h3>Opening ecosystem apps</h3><p>Each app has one primary Open action in its detail page. Depending on your launch preference, it opens inside the MirOne workspace or in a new browser tab. Some websites prevent embedded viewing; the workspace provides an external-open fallback so you can continue at the destination.</p></section>
           <section class="glass-card about-card"><h3>Privacy and local data</h3><p>MirOne does not require an account, personal backend or cloud sync. Favourites, recently opened apps and appearance preferences are stored locally in this browser profile. MirOne does not manage accounts or data entered into the independent apps; each destination has its own privacy practices.</p></section>
           <section class="glass-card about-card"><h3>Offline behaviour</h3><p>After the service worker has installed successfully, the MirOne shell, app catalogue, news archive, themes and local app finder can remain available offline. Opening the external apps and loading their live content generally requires an internet connection.</p></section>
@@ -1059,7 +1079,7 @@
     }
     const NEWS = [
   {
-    "date": "06-12-2026 • Ecosystem update",
+    "date": "05-11-2026 • Ecosystem update",
     "title": "⚡ UtiliX profile and app discovery refreshed",
     "body": "MirOne's UtiliX listing and local Ask UtiliX app finder have been refreshed to describe the wider everyday-help experience and recognise more tasks across the expanded ecosystem.",
     "subhead": "Discovery improvements:",
@@ -1070,52 +1090,22 @@
     ]
   },
   {
-    "date": "06-12-2026 • New release",
-    "title": "📁 Filics joins the MirOne ecosystem",
-    "body": "Filics brings file browsing and gallery experiences together in one mobile-friendly destination.",
+    "date": "04-11-2026 • New release",
+    "title": "🕒 Meet Clock: alarms, timers and more",
+    "body": "Clock brings everyday time tools into the growing MirOne ecosystem.",
     "subhead": "What to explore:",
     "points": [
-      "Browse folders and files in a unified file explorer.",
-      "View photos and organise gallery content.",
-      "Open the live Filics experience directly from MirOne."
+      "Manage alarms and timers.",
+      "Use a stopwatch and other time tools.",
+      "Open the live Clock experience from MirOne."
     ],
     "link": {
-      "label": "Open Filics",
-      "url": "https://supermanmubashir-png.github.io/Filics/"
+      "label": "Open Clock",
+      "url": "https://supermanmubashir-png.github.io/Clock/"
     }
   },
   {
-    "date": "06-12-2026 • New release",
-    "title": "📷 Introducing Camera",
-    "body": "Camera joins the ecosystem as a dedicated mobile photography and video capture experience.",
-    "subhead": "What to explore:",
-    "points": [
-      "A mobile-first camera interface.",
-      "Photo and video capture experiences.",
-      "Open the live Camera app from its MirOne detail page."
-    ],
-    "link": {
-      "label": "Open Camera",
-      "url": "https://supermanmubashir-png.github.io/Camera/"
-    }
-  },
-  {
-    "date": "06-12-2026 • New release",
-    "title": "🧭 Compass brings direction and Qibla tools",
-    "body": "Compass adds a dedicated direction-finding experience, including a Qibla direction view.",
-    "subhead": "What to explore:",
-    "points": [
-      "Check compass direction on supported devices.",
-      "Use the dedicated Qibla direction experience.",
-      "Open Compass directly from MirOne."
-    ],
-    "link": {
-      "label": "Open Compass",
-      "url": "https://supermanmubashir-png.github.io/Compass/"
-    }
-  },
-  {
-    "date": "06-12-2026 • New release",
+    "date": "03-11-2026 • New release",
     "title": "🔦 Flashlight joins the utility collection",
     "body": "Flashlight adds a customisable lighting utility to the MirOne catalogue.",
     "subhead": "What to explore:",
@@ -1130,20 +1120,50 @@
     }
   },
   {
-    "date": "06-12-2026 • New release",
-    "title": "🕒 Meet Clock: alarms, timers and more",
-    "body": "Clock brings everyday time tools into the growing MirOne ecosystem.",
+    "date": "02-11-2026 • New release",
+    "title": "🧭 Compass brings direction and Qibla tools",
+    "body": "Compass adds a dedicated direction-finding experience, including a Qibla direction view.",
     "subhead": "What to explore:",
     "points": [
-      "Manage alarms and timers.",
-      "Use a stopwatch and other time tools.",
-      "Open the live Clock experience from MirOne."
+      "Check compass direction on supported devices.",
+      "Use the dedicated Qibla direction experience.",
+      "Open Compass directly from MirOne."
     ],
     "link": {
-      "label": "Open Clock",
-      "url": "https://supermanmubashir-png.github.io/Clock/"
+      "label": "Open Compass",
+      "url": "https://supermanmubashir-png.github.io/Compass/"
     }
   },
+  {
+    "date": "01-11-2026 • New release",
+    "title": "📷 Introducing Camera",
+    "body": "Camera joins the ecosystem as a dedicated mobile photography and video capture experience.",
+    "subhead": "What to explore:",
+    "points": [
+      "A mobile-first camera interface.",
+      "Photo and video capture experiences.",
+      "Open the live Camera app from its MirOne detail page."
+    ],
+    "link": {
+      "label": "Open Camera",
+      "url": "https://supermanmubashir-png.github.io/Camera/"
+    }
+  },
+  {
+    "date": "31-10-2026 • New release",
+    "title": "📁 Filics joins the MirOne ecosystem",
+    "body": "Filics brings file browsing and gallery experiences together in one mobile-friendly destination.",
+    "subhead": "What to explore:",
+    "points": [
+      "Browse folders and files in a unified file explorer.",
+      "View photos and organise gallery content.",
+      "Open the live Filics experience directly from MirOne."
+    ],
+    "link": {
+      "label": "Open Filics",
+      "url": "https://supermanmubashir-png.github.io/Filics/"
+    }
+  },,
   {
     "date": "30-10-2026 • Friday",
     "title": "🚀 MirOS Official Launch & Ecosystem Expansion",
@@ -1362,7 +1382,7 @@
     const THEMES = [
       ['light','Light','#edf3fb','#ffffff','#5279dc'],['dark','Dark','#111827','#273246','#8da9ff'],['emerald','Emerald','#d9f0e5','#f6fff9','#138b68'],['gold','Gold','#efe2c5','#fff9e9','#ad812d'],['ocean','Ocean','#dceef8','#f8fdff','#167cae'],['violet','Violet','#e9e1f7','#fcf9ff','#7956ba'],['rose','Rose','#f5dfe8','#fff8fb','#c45c86'],['crimson','Crimson','#f2dce0','#fff8f9','#ba4358'],['sunset','Sunset','#f7e2d2','#fff9f3','#cb6a35'],['arctic','Arctic','#e1f1f7','#fbfeff','#4e91b5'],['amoled','AMOLED','#000000','#171a21','#8eacff'],['aurora','Aurora','#e8eafa','#f7f2fb','#7a72d7'],['midnight','Midnight','#10172a','#202d49','#8ba7ff'],['mint','Mint','#dff6ec','#f7fffb','#169b75'],['lavender','Lavender','#eee7fb','#fcfaff','#8b6bd1'],['coral','Coral','#ffebe4','#fffaf7','#df765d'],['graphite','Graphite','#252a33','#353d49','#c0cad8'],['sapphire','Sapphire','#e4edff','#f8faff','#326bd6']
     ];
-    const DEFAULTS = {theme:'light',blur:'balanced',glassReflection:true,neonGlow:false,rainbowBorder:false,particlesEnabled:true,particleDensity:60,aurora:false,floatingOrbs:false,shootingStars:false,dynamicGradients:false,spotlight:false,cardTilt:true,magneticDock:true,rippleTouch:true,breathingGlow:false,launchMode:'inside',motionEnabled:true,haptics:false,shimmerEffects:true,floatingPulse:true,badgeOrbit:false,cornerStyle:'balanced',uiDensity:'comfortable',accentPreset:'theme'};
+    const DEFAULTS = {theme:'light',blur:'balanced',cardIconSize:50,cardSpacing:14,cardRoundness:24,textScale:1,highContrast:false,rememberTab:false,glassReflection:true,neonGlow:false,rainbowBorder:false,particlesEnabled:true,particleDensity:60,aurora:false,floatingOrbs:false,shootingStars:false,dynamicGradients:false,spotlight:false,cardTilt:true,magneticDock:true,rippleTouch:true,breathingGlow:false,launchMode:'inside',motionEnabled:true,haptics:false,shimmerEffects:true,floatingPulse:true,badgeOrbit:false,cornerStyle:'balanced',uiDensity:'comfortable',accentPreset:'theme'};
     const STORE='mirone.preferences.v2.5';
     const LEGACY_STORE='mirone.preferences.v1.2';
     const FAV='mirone.favourites.v1';
@@ -1441,7 +1461,7 @@
     }
     function closeAppDetails(){if(!$('appDetailScreen').classList.contains('open'))return;$('appDetailScreen').classList.remove('open');$('appDetailScreen').setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');document.body.style.overflow='';document.title='MirOne — Your connected ecosystem';activeDetailId=null;window.scrollTo({top:detailReturnScroll,behavior:prefs.motionEnabled?'smooth':'auto'})}
     function recordOpen(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);persist();renderApps();vibrate()}
-    function openAppExternal(id){const app=APPS.find(a=>a.id===id);if(!app)return;const opened=window.open(app.url,'_blank');if(!opened){showToast('Your browser blocked the new tab. Use the external link in the app workspace.');return}opened.opener=nullrecordOpen(id);closeAppDetails();showToast('Opening '+app.name+' in a new tab')}
+    function openAppExternal(id){const app=APPS.find(a=>a.id===id);if(!app)return;const opened=window.open(app.url,'_blank');if(!opened){showToast('Your browser blocked the new tab. Use the external link in the app workspace.');return}opened.opener=null;recordOpen(id);closeAppDetails();showToast('Opening '+app.name+' in a new tab')}
     function openApp(id,mode=prefs.launchMode){const app=APPS.find(a=>a.id===id);if(!app)return;if(mode==='tab'){openAppExternal(id);return}recordOpen(id);closeAppDetails();$('workspaceTitle').textContent=app.name;$('workspaceExternal').href=app.url;$('appFrame').src=app.url;$('workspace').classList.add('open');document.body.style.overflow='hidden'}
     function closeWorkspace(){$('workspace').classList.remove('open');$('appFrame').src='about:blank';document.body.style.overflow=''}
     $('closeWorkspace').addEventListener('click',closeWorkspace);$('workspace').addEventListener('click',e=>{if(e.target===$('workspace'))closeWorkspace()});$('detailBack').addEventListener('click',closeAppDetails);$('detailOpen').addEventListener('click',()=>{if(activeDetailId)openApp(activeDetailId)});$('detailFavorite').addEventListener('click',()=>{if(!activeDetailId)return;const id=activeDetailId;toggleFavorite(id);$('detailFavorite').textContent=favorites.includes(id)?'★':'☆';$('detailFavorite').setAttribute('aria-label',favorites.includes(id)?'Remove from favourites':'Add to favourites')});$('detailShare').addEventListener('click',async()=>{const app=APPS.find(item=>item.id===activeDetailId);if(!app)return;try{if(navigator.share)await navigator.share({title:app.name,url:app.url});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(app.url);showToast('App link copied')}else showToast('Sharing is not available in this browser')}catch(error){if(error.name!=='AbortError')showToast('Could not share this app')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('workspace').classList.contains('open'))closeWorkspace();else closeAppDetails()}});
@@ -1475,6 +1495,11 @@
       document.body.dataset.theme=prefs.theme;
       document.body.dataset.style="signature";
       document.body.dataset.layout=prefs.appLayout;
+      document.body.style.setProperty('--app-icon-size',(prefs.cardIconSize||50)+'px');
+      document.body.style.setProperty('--app-card-gap',(prefs.cardSpacing||14)+'px');
+      document.body.style.setProperty('--app-card-radius',(prefs.cardRoundness||24)+'px');
+      document.body.dataset.textScale=String(prefs.textScale||1);
+      document.body.classList.toggle('high-contrast',!!prefs.highContrast);
       document.body.dataset.blur=prefs.blur;document.body.dataset.corners=prefs.cornerStyle||'balanced';document.body.dataset.uiDensity=prefs.uiDensity||'comfortable';document.body.dataset.accent=prefs.accentPreset||'theme';
       document.body.classList.toggle('simple-mode',!!prefs.simpleMode);
       document.body.classList.toggle('glass-reflection',!!prefs.glassReflection&&!prefs.simpleMode);
@@ -1496,12 +1521,20 @@
     }
     function renderThemeGrid(){if(!$('themeGrid'))return;$('themeGrid').innerHTML=THEMES.map(([id,name,bg,panel,accent])=>`<button class="theme-option ${prefs.theme===id?'active':''}" data-theme-choice="${id}" aria-pressed="${prefs.theme===id}"><span class="theme-swatch" style="background:linear-gradient(135deg,${bg},${panel} 60%,${accent})"></span><span>${name}</span></button>`).join('');$('themeGrid').querySelectorAll('[data-theme-choice]').forEach(btn=>btn.addEventListener('click',()=>{prefs.theme=btn.dataset.themeChoice;persist();applyPrefs();syncSettingsUI();showToast(prefs.theme[0].toUpperCase()+prefs.theme.slice(1)+' theme applied')}))}
     function renderLayoutChoices(){if(!$('layoutChoices'))return;$('layoutChoices').querySelectorAll('[data-layout-choice]').forEach(btn=>{const active=btn.dataset.layoutChoice===prefs.appLayout;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))})}
-    function syncSettingsUI(){const ids=['glassReflection','neonGlow','rainbowBorder','particlesEnabled','aurora','floatingOrbs','shootingStars','dynamicGradients','spotlight','cardTilt','magneticDock','rippleTouch','breathingGlow','motionEnabled','haptics','shimmerEffects','floatingPulse','badgeOrbit','simpleMode'];ids.forEach(id=>{const el=$(id);if(el)el.checked=!!prefs[id]});$('blurSelect').value=prefs.blur;$('launchMode').value=prefs.launchMode;$('cornerStyleSelect').value=prefs.cornerStyle||'balanced';$('uiDensitySelect').value=prefs.uiDensity||'comfortable';$('accentSelect').value=prefs.accentPreset||'theme';updateDetailOpenLabel();document.querySelectorAll('[data-density]').forEach(btn=>btn.classList.toggle('active',Number(btn.dataset.density)===prefs.particleDensity));renderThemeGrid();renderLayoutChoices()}
+    function syncSettingsUI(){const ids=['glassReflection','neonGlow','rainbowBorder','particlesEnabled','aurora','floatingOrbs','shootingStars','dynamicGradients','spotlight','cardTilt','magneticDock','rippleTouch','breathingGlow','motionEnabled','haptics','shimmerEffects','floatingPulse','badgeOrbit','simpleMode','highContrast','rememberTab'];ids.forEach(id=>{const el=$(id);if(el)el.checked=!!prefs[id]});$('blurSelect').value=prefs.blur;$('launchMode').value=prefs.launchMode;
+      $('cardIconSize').value=String(prefs.cardIconSize||50);$('cardSpacing').value=String(prefs.cardSpacing||14);$('cardRoundness').value=String(prefs.cardRoundness||24);$('textScale').value=String(prefs.textScale||1);$('highContrast').checked=!!prefs.highContrast;$('rememberTab').checked=!!prefs.rememberTab;$('cornerStyleSelect').value=prefs.cornerStyle||'balanced';$('uiDensitySelect').value=prefs.uiDensity||'comfortable';$('accentSelect').value=prefs.accentPreset||'theme';updateDetailOpenLabel();document.querySelectorAll('[data-density]').forEach(btn=>btn.classList.toggle('active',Number(btn.dataset.density)===prefs.particleDensity));renderThemeGrid();renderLayoutChoices()}
     function savePref(key,value){prefs[key]=value;persist();applyPrefs();syncSettingsUI()}
     ['glassReflection','neonGlow','rainbowBorder','particlesEnabled','aurora','floatingOrbs','shootingStars','dynamicGradients','spotlight','cardTilt','magneticDock','rippleTouch','breathingGlow','motionEnabled','haptics','shimmerEffects','floatingPulse','badgeOrbit','simpleMode'].forEach(id=>$(id).addEventListener('change',e=>{savePref(id,e.target.checked);showToast(id==='rainbowBorder'?(e.target.checked?'Rainbow border glow enabled':'Rainbow border glow disabled'):id==='simpleMode'?(e.target.checked?'Simple Mode enabled':'Full visual effects restored'):'Setting updated')}));
-    $('layoutChoices').addEventListener('click',e=>{const btn=e.target.closest('[data-layout-choice]');if(!btn)return;savePref('appLayout',btn.dataset.layoutChoice);showToast(btn.dataset.layoutChoice==='grid'?'Square app cards selected':'Play Store-style app rows selected')});
-    $('blurSelect').addEventListener('change',e=>savePref('blur',e.target.value));$('cornerStyleSelect').addEventListener('change',e=>savePref('cornerStyle',e.target.value));$('uiDensitySelect').addEventListener('change',e=>savePref('uiDensity',e.target.value));$('accentSelect').addEventListener('change',e=>savePref('accentPreset',e.target.value));$('launchMode').addEventListener('change',e=>{savePref('launchMode',e.target.value);updateDetailOpenLabel()});$('densityOptions').addEventListener('click',e=>{const btn=e.target.closest('[data-density]');if(!btn)return;savePref('particleDensity',Number(btn.dataset.density));showToast('Particle density updated')});
+    $('layoutChoices').addEventListener('click',e=>{const btn=e.target.closest('[data-layout-choice]');if(!btn)return;savePref('appLayout',btn.dataset.layoutChoice);showToast(btn.dataset.layoutChoice==='grid'?'Square cards selected':'Rectangle cards selected')});
+    $('blurSelect').addEventListener('change',e=>savePref('blur',e.target.value));
+    $('cardIconSize').addEventListener('change',e=>savePref('cardIconSize',Number(e.target.value)));
+    $('cardSpacing').addEventListener('change',e=>savePref('cardSpacing',Number(e.target.value)));
+    $('cardRoundness').addEventListener('change',e=>savePref('cardRoundness',Number(e.target.value)));
+    $('textScale').addEventListener('change',e=>savePref('textScale',Number(e.target.value)));
+    $('highContrast').addEventListener('change',e=>savePref('highContrast',e.target.checked));
+    $('rememberTab').addEventListener('change',e=>savePref('rememberTab',e.target.checked));$('cornerStyleSelect').addEventListener('change',e=>savePref('cornerStyle',e.target.value));$('uiDensitySelect').addEventListener('change',e=>savePref('uiDensity',e.target.value));$('accentSelect').addEventListener('change',e=>savePref('accentPreset',e.target.value));$('launchMode').addEventListener('change',e=>{savePref('launchMode',e.target.value);updateDetailOpenLabel()});$('densityOptions').addEventListener('click',e=>{const btn=e.target.closest('[data-density]');if(!btn)return;savePref('particleDensity',Number(btn.dataset.density));showToast('Particle density updated')});
     $('resetAppearance').addEventListener('click',()=>{prefs={...prefs,...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('Appearance restored to defaults')});
+    $('resetAllPrefs').addEventListener('click',()=>{prefs={...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('All preferences restored to defaults')});
     $('clearRecent').addEventListener('click',()=>{recent=[];persist();renderApps();showToast('Recent apps cleared')});
     $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'2.5.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
 
