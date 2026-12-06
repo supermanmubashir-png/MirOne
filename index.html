@@ -453,7 +453,7 @@
 
       <section class="page" id="page-about" aria-labelledby="aboutTitle">
         <p class="eyebrow">One family of independent products</p><h2 class="page-title" id="aboutTitle">About MirOne</h2><p class="page-subtitle">A unified home for the apps and experiences in the MirOne ecosystem.</p>
-        <div class="glass-card about-hero"><div class="about-logo"><img src="icon.png" alt="MirOne icon" onerror="this.style.display='none'"></div><div><h2>MirOne</h2><p>Discover your tools. Find the right fit. Open the experience you need — all from one connected hub.</p><span class="version-tag">MirOne 2.5 · Ecosystem & personalisation update</span></div></div>
+        <div class="glass-card about-hero"><div class="about-logo"><img src="icon.png" alt="MirOne icon" onerror="this.style.display='none'"></div><div><h2>MirOne</h2><p>Discover your tools. Find the right fit. Open the experience you need — all from one connected hub.</p><span class="version-tag">MirOne 2.6 · Layout & settings update</span></div></div>
         <div class="about-grid">
           <section class="glass-card about-card"><h3>What is MirOne?</h3><p>MirOne is the central discovery and launch hub for the MirOne ecosystem. It brings independent apps into one organised place so people can understand what each product does, compare options and open the experience that fits their task.</p></section>
           <section class="glass-card about-card"><h3>Why MirOne exists</h3><p>The goal is to make a growing collection of useful web apps feel connected without forcing them into one giant application. Each product keeps its own purpose and identity, while MirOne provides a consistent place to find it.</p></section>
@@ -1537,7 +1537,7 @@
     $('resetAppearance').addEventListener('click',()=>{prefs={...prefs,...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('Appearance restored to defaults')});
     $('resetAllPrefs').addEventListener('click',()=>{prefs={...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('All preferences restored to defaults')});
     $('clearRecent').addEventListener('click',()=>{recent=[];persist();renderApps();showToast('Recent apps cleared')});
-    $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'2.5.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
+    $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'2.6.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
 
     // Exact-reference particle canvas: 0.8–3.3px particles, original velocity and opacity ranges.
     const canvas=$('particleCanvas');const ctx=canvas.getContext('2d');let particles=[];let raf=0;
