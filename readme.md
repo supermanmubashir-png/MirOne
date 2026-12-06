@@ -12,15 +12,17 @@ The five newest apps open at their live GitHub Pages destinations. Their GitHub 
 
 ## Features
 
+- Day-wise news archive: new ecosystem announcements continue from 31 October through 5 November 2026, one dated update per day
+
 - Home, Explore, Ask UtiliX, Settings and About
 - Search, category filters, favourites and recent apps
 - Local Ask UtiliX matching for all 16 apps; no API key or backend
-- Play Store-style detail pages with one fixed Open action
-- Square app-card and horizontal Play Store-style layouts
-- 18 selectable themes, Simple Mode, accent colours, corner styles and interface density
-- Adjustable glass blur, reflections, particles, ambient effects and motion
+- App detail pages with one floating, fixed-position Open action
+- Square app cards and wide rectangle app cards
+- 18 selectable themes, Simple Mode, accent colours, card icon size, spacing, roundness and interface density
+- Adjustable glass blur, reflections, particles, ambient effects, motion, text size and high contrast
 - Responsive One UI-inspired bottom navigation
-- Local preferences, favourites and recent-app storage
+- Local preferences, favourites and recent-app storage, including an optional remember-last-tab setting
 - PWA manifest and service worker
 
 ## Project structure
