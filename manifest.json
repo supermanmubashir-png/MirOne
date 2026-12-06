@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MirOne \u2014 Connected Ecosystem",
+  "name": "MirOne — One Connected Ecosystem",
   "short_name": "MirOne",
-  "description": "Discover and launch the apps in the MirOne ecosystem.",
+  "description": "Discover and launch 16 apps across the MirOne ecosystem.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
