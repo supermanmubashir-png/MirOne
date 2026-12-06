@@ -146,50 +146,57 @@
     @media(max-width:900px){.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-panel{grid-template-columns:1fr .55fr}.ask-layout{grid-template-columns:1fr}.suggestion-panel{order:-1}.quick-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:650px){body{padding-bottom:105px}.shell{width:min(100% - 26px,560px);padding-top:15px}.topbar{margin-bottom:17px}.brand-mark{height:40px;width:40px;border-radius:14px}.brand h1{font-size:18px}.brand p{font-size:9px}.status-pill{display:none}.icon-button{height:39px;width:39px}.hero-panel{grid-template-columns:1fr;padding:24px 21px;min-height:0}.hero-panel h2{font-size:38px}.hero-art{display:none}.hero-copy{font-size:12px}.quick-grid{gap:9px}.quick-stat{padding:13px}.section-head{margin:25px 0 12px}.app-grid{gap:10px}.app-card{padding:14px;min-height:186px;border-radius:20px}.app-icon{height:44px;width:44px;border-radius:15px;font-size:22px}.app-card h3{font-size:14px;margin-top:12px}.app-card p{font-size:11px}.news-list{grid-template-columns:1fr}.news-card{padding:17px}.settings-layout{grid-template-columns:1fr}.theme-grid{grid-template-columns:repeat(3,1fr)}.about-grid{grid-template-columns:1fr}.about-hero{padding:21px;gap:14px}.about-logo{height:61px;width:61px;border-radius:20px}.about-hero h2{font-size:22px}.ask-panel{padding:16px}.suggestion-panel{padding:16px}.bottom-dock-wrap{bottom:calc(8px + env(safe-area-inset-bottom));padding:0 8px}.bottom-dock{width:100%;justify-content:space-around;padding:6px 4px;border-radius:23px;gap:0}.nav-item{min-width:0;flex:1;padding:7px 2px;font-size:9px;border-radius:17px}.nav-item.ask-tab{min-width:0;flex:1.15}.nav-item .nav-icon{font-size:17px}.nav-item.ask-tab .nav-icon{height:30px;width:37px}.toast{bottom:95px}.workspace{padding:0}.workspace-window{height:100%;border-radius:0}.explore-tools .search-field{min-width:100%}}
     @media(max-width:370px){.nav-item{font-size:8px}.nav-item.ask-tab .nav-icon{width:32px}.nav-item .nav-icon{font-size:15px}.page-title{font-size:29px}.app-grid{grid-template-columns:1fr 1fr}.app-card{min-height:200px}.theme-grid{grid-template-columns:repeat(3,1fr)}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-    /* MirOne motion system: restrained, consistent and smooth. */
-    @keyframes mironePageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes mironeOrbitBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015)}}
+    /* MirOne motion system: visible, smooth, and consistent across the interface. */
+    @keyframes mironePageIn{from{opacity:0;transform:translate3d(0,16px,0) scale(.992);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+    @keyframes mironeCardIn{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+    @keyframes mironeOrbitBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.025)}}
+    @keyframes mironeRingTurn{to{transform:rotate(360deg)}}
     @keyframes mironeSheen{0%,65%,100%{transform:translateX(-160%) skewX(-24deg)}82%{transform:translateX(280%) skewX(-24deg)}}
-    @keyframes mironeSoftBorder{0%,100%{box-shadow:var(--shadow-sm)}50%{box-shadow:var(--shadow-sm),0 0 15px color-mix(in srgb,var(--accent) 10%,transparent)}}
+    @keyframes mironeDockIn{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+    @keyframes mironeSoftBorder{0%,100%{box-shadow:var(--shadow-sm)}50%{box-shadow:var(--shadow-sm),0 0 18px color-mix(in srgb,var(--accent) 13%,transparent)}}
     .page{animation:none}
-    .page.active{animation:mironePageIn .28s cubic-bezier(.2,.7,.25,1) both}
-    .app-card,.news-card,.quick-stat,.glass-card{transition:border-color .24s ease,box-shadow .24s ease,background-color .24s ease}
-    .app-card{transition:transform .24s cubic-bezier(.2,.7,.25,1),border-color .24s ease,box-shadow .24s ease}
-    .app-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-    .app-card:active{transform:translateY(-1px) scale(.995)}
-    .icon-button,.soft-button,.primary-button,.app-open-button,.nav-item{transition:transform .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
-    .icon-button:hover,.soft-button:hover,.primary-button:hover{transform:translateY(-1px)}
-    .icon-button:active,.soft-button:active,.primary-button:active,.app-open-button:active{transform:scale(.98)}
-    .nav-item .nav-icon{transition:transform .22s ease}
-    body.card-tilt .app-card:hover{transform:translateY(-3px)}
-    body.floating-pulse .app-card,body.floating-pulse .news-card{animation:none}
-    body.floating-pulse .orbit-core{animation:mironeOrbitBreath 7s ease-in-out infinite}
-    body.shimmer-effects .brand h1{animation:none;background:none;color:var(--text)}
-    body.shimmer-effects .hero-sweep:before{animation:mironeSheen 8s ease-in-out infinite}
-    body.badge-orbit .category-tag{animation:none}
-    body.rainbow-border .glass-card:before,body.rainbow-border .bottom-dock:before{display:none}
+    .page.active{animation:mironePageIn .52s cubic-bezier(.18,.72,.22,1) both}
+    .page.active .app-card,.page.active .news-card,.page.active .quick-stat{animation:mironeCardIn .58s cubic-bezier(.18,.72,.22,1) both}
+    .page.active .app-card:nth-child(2),.page.active .news-card:nth-child(2),.page.active .quick-stat:nth-child(2){animation-delay:.055s}
+    .page.active .app-card:nth-child(3),.page.active .news-card:nth-child(3),.page.active .quick-stat:nth-child(3){animation-delay:.11s}
+    .page.active .app-card:nth-child(4),.page.active .news-card:nth-child(4),.page.active .quick-stat:nth-child(4){animation-delay:.165s}
+    .page.active .app-card:nth-child(5),.page.active .news-card:nth-child(5),.page.active .quick-stat:nth-child(5){animation-delay:.22s}
+    .page.active .app-card:nth-child(6),.page.active .news-card:nth-child(6),.page.active .quick-stat:nth-child(6){animation-delay:.275s}
+    .app-card,.news-card,.quick-stat,.glass-card{transition:transform .32s cubic-bezier(.2,.7,.25,1),border-color .28s ease,box-shadow .32s ease,background-color .28s ease}
+    .app-card{transition:transform .32s cubic-bezier(.2,.7,.25,1),border-color .28s ease,box-shadow .32s ease;will-change:transform}
+    @media(hover:hover) and (pointer:fine){.app-card:hover{transform:translate3d(0,-5px,0);border-color:var(--line-strong);box-shadow:var(--shadow)}}
+    .app-card:active{transform:scale(.985)}
+    .icon-button,.soft-button,.primary-button,.app-open-button,.nav-item,.filter-chip,.favorite-button,.theme-option,.layout-choice{transition:transform .24s cubic-bezier(.2,.7,.25,1),background-color .24s ease,color .24s ease,border-color .24s ease,box-shadow .24s ease}
+    .icon-button:hover,.soft-button:hover,.primary-button:hover{transform:translateY(-2px)}
+    .icon-button:active,.soft-button:active,.primary-button:active,.app-open-button:active,.nav-item:active{transform:scale(.96)}
+    .nav-item .nav-icon{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+    .nav-item.active .nav-icon{transform:translateY(-3px) scale(1.08)}
+    .orbit:before{animation:mironeRingTurn 34s linear infinite}
+    .orbit:after{animation:mironeRingTurn 26s linear infinite reverse}
+    .orbit-core{animation:mironeOrbitBreath 5s ease-in-out infinite}
+    .hero-sweep:before{animation:mironeSheen 8s ease-in-out infinite}
+    .bottom-dock-wrap{animation:mironeDockIn .7s cubic-bezier(.18,.72,.22,1) both}
     body.rainbow-border .glass-card,body.rainbow-border .bottom-dock{animation:mironeSoftBorder 7s ease-in-out infinite}
-    .app-detail-screen.open{animation:mironePageIn .28s cubic-bezier(.2,.7,.25,1) both}
+    .app-detail-screen.open{animation:mironePageIn .42s cubic-bezier(.18,.72,.22,1) both}
     .splash-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
     .splash-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}
     .splash-icon{width:clamp(92px,20vw,132px);height:clamp(92px,20vw,132px);object-fit:contain;opacity:1;transform:scale(1.55);animation:splashIconOut 2s cubic-bezier(.2,.72,.22,1) both}
     @keyframes splashIconOut{from{transform:scale(1.55);opacity:1}to{transform:scale(.82);opacity:1}}
-    .splash-brand{position:absolute;display:flex;flex-direction:column;align-items:center;gap:9px;opacity:0;transform:translateY(9px);transition:opacity .48s ease,transform .48s cubic-bezier(.2,.7,.25,1);pointer-events:none}
+    .splash-brand{position:absolute;display:flex;flex-direction:column;align-items:center;gap:9px;opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.25,1);pointer-events:none}
     .splash-brand strong{font-size:clamp(34px,8vw,48px);font-weight:850;letter-spacing:-2px;color:var(--text)}
     .splash-brand span{font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
-    .splash-screen.show-brand .splash-icon{opacity:0;transform:scale(.65);transition:opacity .35s ease,transform .35s ease}
+    .splash-screen.show-brand .splash-icon{opacity:0;transform:scale(.65);transition:opacity .42s ease,transform .42s ease}
     .splash-screen.show-brand .splash-brand{opacity:1;transform:translateY(0)}
-    .splash-screen.show-exit .splash-brand{opacity:0;transform:translateY(-8px)}
-    .splash-screen.show-logo .splash-icon{opacity:1;transform:scale(1);transition:opacity .62s ease,transform .68s cubic-bezier(.16,.78,.24,1)}
-    @media(prefers-reduced-motion:reduce){.page.active,.app-detail-screen.open{animation:none}.splash-icon{animation:none;transform:scale(1)}.splash-screen,.splash-brand,.splash-icon{transition-duration:.01ms!important}}
+    .splash-screen.show-exit .splash-brand{opacity:0;transform:translateY(-10px)}
+    .splash-screen.show-logo .splash-icon{opacity:1;transform:scale(1);transition:opacity .62s ease,transform .72s cubic-bezier(.16,.78,.24,1)}
+    body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     /* Play Store-inspired product information screen. */
     .app-card{cursor:pointer}
     .app-card:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
     .app-card:after{content:"";position:absolute;top:0;left:0;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);opacity:0;pointer-events:none}
     .app-detail-screen{position:fixed;inset:0;z-index:35;display:none;overflow-y:auto;overscroll-behavior:contain;background:var(--reference-bg);background-image:radial-gradient(circle at 15% 15%,var(--reference-cyan) 0%,transparent 45%),radial-gradient(circle at 85% 85%,var(--reference-purple) 0%,transparent 45%),radial-gradient(circle at 50% 50%,var(--reference-pink) 0%,transparent 60%);background-attachment:fixed;padding:0 0 calc(92px + env(safe-area-inset-bottom))}
-    .app-detail-screen.open{display:block;animation:viewIn .28s ease both}
+    .app-detail-screen.open{display:block;animation:mironePageIn .42s cubic-bezier(.18,.72,.22,1) both}
     .detail-topbar{position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);background:var(--panel-strong);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
     .detail-topbar-inner{width:min(1000px,calc(100% - 32px));height:62px;margin:auto;display:flex;align-items:center;gap:14px}
     .detail-back,.detail-icon-action{height:39px;min-width:39px;border:1px solid var(--line);border-radius:13px;background:var(--panel);cursor:pointer;font-size:17px}
@@ -1185,7 +1192,7 @@
       document.body.classList.toggle('shimmer-effects',!!prefs.shimmerEffects&&!prefs.simpleMode);
       document.body.classList.toggle('floating-pulse',!!prefs.floatingPulse&&!prefs.simpleMode);
       document.body.classList.toggle('badge-orbit',!!prefs.badgeOrbit&&!prefs.simpleMode);
-      document.body.classList.toggle('no-motion',!prefs.motionEnabled||window.matchMedia('(prefers-reduced-motion: reduce)').matches||prefs.simpleMode);
+      document.body.classList.toggle('no-motion',!prefs.motionEnabled||prefs.simpleMode);
       document.querySelector('meta[name="theme-color"]').content=prefs.theme==='dark'?'#030712':prefs.theme==='amoled'?'#000000':prefs.theme==='gold'?'#f5f0e5':prefs.theme==='light'?'#f8fafc':'#f4f7fb';
       drawParticles();renderThemeGrid();renderLayoutChoices();
     }
