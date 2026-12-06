@@ -181,12 +181,13 @@
     body.badge-orbit .category-tag{animation:badgeOrbit3D 2.5s infinite ease-in-out}
     body.no-motion .app-card,body.no-motion .news-card{animation:none!important}
 
-    /* Play Store-inspired product information screen. */
+    /* App information and launch screen. */
     .app-card{cursor:pointer}
     .app-card:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
     .app-card:after{content:"";position:absolute;top:0;left:0;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);opacity:0;pointer-events:none}
     .app-detail-screen{position:fixed;inset:0;z-index:35;display:none;overflow-y:auto;overscroll-behavior:contain;background:var(--reference-bg);background-image:radial-gradient(circle at 15% 15%,var(--reference-cyan) 0%,transparent 45%),radial-gradient(circle at 85% 85%,var(--reference-purple) 0%,transparent 45%),radial-gradient(circle at 50% 50%,var(--reference-pink) 0%,transparent 60%);background-attachment:fixed;padding:0 0 calc(92px + env(safe-area-inset-bottom))}
-    .app-detail-screen.open{display:block;animation:viewIn .28s ease both}
+    .app-detail-screen.open{display:block;animation:detailFade .28s ease both}
+    @keyframes detailFade{from{opacity:0}to{opacity:1}}
     .detail-topbar{position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);background:var(--panel-strong);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
     .detail-topbar-inner{width:min(1000px,calc(100% - 32px));height:62px;margin:auto;display:flex;align-items:center;gap:14px}
     .detail-back,.detail-icon-action{height:39px;min-width:39px;border:1px solid var(--line);border-radius:13px;background:var(--panel);cursor:pointer;font-size:17px}
@@ -1382,7 +1383,7 @@
     const THEMES = [
       ['light','Light','#edf3fb','#ffffff','#5279dc'],['dark','Dark','#111827','#273246','#8da9ff'],['emerald','Emerald','#d9f0e5','#f6fff9','#138b68'],['gold','Gold','#efe2c5','#fff9e9','#ad812d'],['ocean','Ocean','#dceef8','#f8fdff','#167cae'],['violet','Violet','#e9e1f7','#fcf9ff','#7956ba'],['rose','Rose','#f5dfe8','#fff8fb','#c45c86'],['crimson','Crimson','#f2dce0','#fff8f9','#ba4358'],['sunset','Sunset','#f7e2d2','#fff9f3','#cb6a35'],['arctic','Arctic','#e1f1f7','#fbfeff','#4e91b5'],['amoled','AMOLED','#000000','#171a21','#8eacff'],['aurora','Aurora','#e8eafa','#f7f2fb','#7a72d7'],['midnight','Midnight','#10172a','#202d49','#8ba7ff'],['mint','Mint','#dff6ec','#f7fffb','#169b75'],['lavender','Lavender','#eee7fb','#fcfaff','#8b6bd1'],['coral','Coral','#ffebe4','#fffaf7','#df765d'],['graphite','Graphite','#252a33','#353d49','#c0cad8'],['sapphire','Sapphire','#e4edff','#f8faff','#326bd6']
     ];
-    const DEFAULTS = {theme:'light',blur:'balanced',cardIconSize:50,cardSpacing:14,cardRoundness:24,textScale:1,highContrast:false,rememberTab:false,glassReflection:true,neonGlow:false,rainbowBorder:false,particlesEnabled:true,particleDensity:60,aurora:false,floatingOrbs:false,shootingStars:false,dynamicGradients:false,spotlight:false,cardTilt:true,magneticDock:true,rippleTouch:true,breathingGlow:false,launchMode:'inside',motionEnabled:true,haptics:false,shimmerEffects:true,floatingPulse:true,badgeOrbit:false,cornerStyle:'balanced',uiDensity:'comfortable',accentPreset:'theme'};
+    const DEFAULTS = {theme:'light',appLayout:'grid',blur:'balanced',cardIconSize:50,cardSpacing:14,cardRoundness:24,textScale:1,highContrast:false,rememberTab:false,glassReflection:true,neonGlow:false,rainbowBorder:false,particlesEnabled:true,particleDensity:60,aurora:false,floatingOrbs:false,shootingStars:false,dynamicGradients:false,spotlight:false,cardTilt:true,magneticDock:true,rippleTouch:true,breathingGlow:false,launchMode:'inside',motionEnabled:true,haptics:false,shimmerEffects:true,floatingPulse:true,badgeOrbit:false,cornerStyle:'balanced',uiDensity:'comfortable',accentPreset:'theme'};
     const STORE='mirone.preferences.v2.5';
     const LEGACY_STORE='mirone.preferences.v1.2';
     const FAV='mirone.favourites.v1';
@@ -1397,7 +1398,7 @@
     const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(prefs));localStorage.setItem(FAV,JSON.stringify(favorites));localStorage.setItem(RECENT,JSON.stringify(recent))}catch{showToast('This browser could not save the setting.')}};
     function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
     function vibrate(){if(prefs.haptics&&'vibrate'in navigator)navigator.vibrate(10)}
-    function setPage(page){if(!['home','explore','ask','settings','about'].includes(page))page='home';document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));document.querySelectorAll('.nav-item').forEach(el=>{const active=el.dataset.tab===page;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.title=(page==='home'?'MirOne':page==='ask'?'Ask UtiliX':page[0].toUpperCase()+page.slice(1)+' · MirOne');window.scrollTo({top:0,behavior:prefs.motionEnabled?'smooth':'auto'});if(page==='settings')syncSettingsUI();}
+    function setPage(page){if(!['home','explore','ask','settings','about'].includes(page))page='home';if(prefs.rememberTab){try{localStorage.setItem('mirone.lastTab.v1',page)}catch{}}document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));document.querySelectorAll('.nav-item').forEach(el=>{const active=el.dataset.tab===page;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.title=(page==='home'?'MirOne':page==='ask'?'Ask UtiliX':page[0].toUpperCase()+page.slice(1)+' · MirOne');window.scrollTo({top:0,behavior:prefs.motionEnabled?'smooth':'auto'});if(page==='settings')syncSettingsUI();}
     document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{vibrate();setPage(btn.dataset.tab)}));
     document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>setPage(btn.dataset.go)));
     $('headerSearch').addEventListener('click',()=>{setPage('explore');setTimeout(()=>$('exploreSearch').focus(),80)});
@@ -1556,6 +1557,7 @@
     document.addEventListener('pointerout',e=>{const card=e.target.closest?.('.app-card');if(card){card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')}});
 
     renderApps();renderNews();applyPrefs();syncSettingsUI();drawParticles();
+    if(prefs.rememberTab){try{const lastTab=localStorage.getItem('mirone.lastTab.v1');if(['home','explore','ask','settings','about'].includes(lastTab))setPage(lastTab)}catch{}}
     if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
   })();
   </script>
