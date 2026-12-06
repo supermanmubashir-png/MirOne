@@ -2,18 +2,63 @@
 
 **One Ecosystem. Endless Possibilities.**
 
-MirOne is a unified hub for discovering and accessing the apps in the MirOne ecosystem. Explore products, find the right app for your needs, learn what each one offers, and launch your favourite experiences—all in one place.
+MirOne is the central discovery and launch hub for the MirOne ecosystem. Explore app profiles, screenshots, features and announcements, use Ask UtiliX to find the right app, and launch experiences from one place.
 
-**Everything in your ecosystem, brought together.**
+## Catalogue
 
-MirOne is the central discovery and app-launching platform for the MirOne ecosystem. Its purpose is simple: make it easier to explore, understand and access every product in one convenient destination.
+MirOne includes 16 apps: MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight and Clock.
 
-Discover a growing collection of independent applications, explore their features, browse screenshots, read detailed descriptions and open the experiences that match your needs. Whether you're looking for AI assistance, Quran-related tools, productivity applications, digital experiences or useful utilities, MirOne helps you find the right place to start.
+The five newest apps open at their live GitHub Pages destinations. Their GitHub source repositories are linked separately from each app's detail page. Embedded viewing depends on whether the destination permits framing; use the external fallback if needed.
 
-With **Explore**, you can browse the ecosystem and discover products. With **Ask UtiliX**, you can describe what you're trying to accomplish and get recommendations for the most suitable app. Personalisation options let you shape the experience with different themes, visual styles and layouts.
+## Features
 
-MirOne brings together a collection of independent products without making them lose their individual identities. Each app has its own purpose, experience and place within the ecosystem.
+- Home, Explore, Ask UtiliX, Settings and About
+- Search, category filters, favourites and recent apps
+- Local Ask UtiliX matching for all 16 apps; no API key or backend
+- Play Store-style detail pages with one fixed Open action
+- Square app-card and horizontal Play Store-style layouts
+- 18 selectable themes, Simple Mode, accent colours, corner styles and interface density
+- Adjustable glass blur, reflections, particles, ambient effects and motion
+- Responsive One UI-inspired bottom navigation
+- Local preferences, favourites and recent-app storage
+- PWA manifest and service worker
 
-Built around accessibility, personalisation and simplicity, MirOne makes the ecosystem feel connected while keeping every product independent.
+## Project structure
 
-**Discover what you need. Explore what is possible. Open it with MirOne.**
+```text
+MirOne/
+├── index.html
+├── manifest.json
+├── sw.js
+├── readme.md
+├── icon.png
+└── assets/
+    ├── mirosicon.png / miros1.png / miros2.png
+    ├── syncbeeicon.png / syncbee1.png / syncbee2.png
+    ├── utilixicon.png / utilix1.png / utilix2.png
+    ├── ayahaiicon.png / ayahai1.png / ayahai2.png
+    ├── quranproicon.png / quranpro1.png / quranpro2.png
+    ├── quranhubicon.png / quranhub1.png / quranhub2.png
+    ├── nooralquranicon.png / nooralquran1.png / nooralquran2.png
+    ├── smartnotesicon.png / smartnotes1.png / smartnotes2.png
+    ├── windows12icon.png / windows121.png / windows122.png
+    ├── speedometericon.png / speedometer1.png / speedometer2.png
+    ├── speedometerplusicon.png / speedometerplus1.png / speedometerplus2.png
+    ├── filicsicon.png / filics1.png / filics2.png
+    ├── cameraicon.png / camera1.png / camera2.png
+    ├── compassicon.png / compass1.png / compass2.png
+    ├── flashlighticon.png / flashlight1.png / flashlight2.png
+    └── clockicon.png / clock1.png / clock2.png
+```
+
+## Assets
+
+- Keep MirOne's existing PWA `icon.png` at the project root.
+- Each app uses a static icon at `assets/<app>icon.png`.
+- Each app detail page expects two screenshots at `assets/<app>1.png` and `assets/<app>2.png`.
+- Keep the `assets` folder beside `index.html`.
+- Missing app artwork displays a text fallback until the matching image is uploaded.
+
+## Privacy
+
+Favourites, recent apps and appearance preferences are stored locally in the browser. Ask UtiliX performs local catalogue matching only. Each destination app remains an independent website with its own permissions and privacy practices.
