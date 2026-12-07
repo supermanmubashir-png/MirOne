@@ -331,7 +331,6 @@
     .page.page-animate .app-card:nth-child(5),.page.page-animate .news-card:nth-child(5),.page.page-animate .settings-card:nth-child(5){animation-delay:140ms}
     button,a,.glass-card,.app-card,.theme-option,.layout-choice,.setting-row,.news-card,.detail-open-button,.bottom-dock,.nav-item,input,select,textarea{transition:transform .24s cubic-bezier(.2,.75,.25,1),opacity .22s ease,background-color .24s ease,border-color .24s ease,box-shadow .26s ease,color .22s ease}
     button:active,.layout-choice:active,.theme-option:active,.app-card:active{transform:scale(.975)}
-    .glass-card,.app-card,.news-card,.settings-card,.about-card{will-change:transform,opacity}
     .nav-item{transition:transform .28s cubic-bezier(.2,.8,.2,1),background .24s ease,color .24s ease,box-shadow .24s ease}
     .nav-item.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent),0 5px 16px color-mix(in srgb,var(--accent) 12%,transparent)}
     .nav-item:active{transform:scale(.94)}
@@ -477,7 +476,7 @@
 
       <section class="page" id="page-about" aria-labelledby="aboutTitle">
         <p class="eyebrow">One family of independent products</p><h2 class="page-title" id="aboutTitle">About MirOne</h2><p class="page-subtitle">A unified home for the apps and experiences in the MirOne ecosystem.</p>
-        <div class="glass-card about-hero"><div class="about-logo"><img src="icon.png" alt="MirOne icon" onerror="this.style.display='none'"></div><div><h2>MirOne</h2><p>Discover your tools. Find the right fit. Open the experience you need — all from one connected hub.</p><span class="version-tag">MirOne 2.7 · Games & utilities expansion</span></div></div>
+        <div class="glass-card about-hero"><div class="about-logo"><img src="icon.png" alt="MirOne icon" onerror="this.style.display='none'"></div><div><h2>MirOne</h2><p>Discover your tools. Find the right fit. Open the experience you need — all from one connected hub.</p><span class="version-tag">MirOne 2.8 · Motion & news update</span></div></div>
         <div class="about-grid">
           <section class="glass-card about-card"><h3>What is MirOne?</h3><p>MirOne is the central discovery and launch hub for the MirOne ecosystem. It brings independent apps into one organised place so people can understand what each product does, compare options and open the experience that fits their task.</p></section>
           <section class="glass-card about-card"><h3>Why MirOne exists</h3><p>The goal is to make a growing collection of useful web apps feel connected without forcing them into one giant application. Each product keeps its own purpose and identity, while MirOne provides a consistent place to find it.</p></section>
@@ -1729,7 +1728,7 @@
     $('resetAppearance').addEventListener('click',()=>{prefs={...prefs,...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('Appearance restored to defaults')});
     $('resetAllPrefs').addEventListener('click',()=>{prefs={...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('All preferences restored to defaults')});
     $('clearRecent').addEventListener('click',()=>{recent=[];persist();renderApps();showToast('Recent apps cleared')});
-    $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'2.7.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
+    $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'2.8.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
 
     // Exact-reference particle canvas: 0.8–3.3px particles, original velocity and opacity ranges.
     const canvas=$('particleCanvas');const ctx=canvas.getContext('2d');let particles=[];let raf=0;
