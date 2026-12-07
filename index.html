@@ -1223,7 +1223,7 @@
     };
     function appIconMarkup(app, className='app-icon') {
       const asset = APP_ASSETS[app.id];
-      const fallback = esc(app.name.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase());
+      const fallback = esc(app.icon || app.name.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase());
       return `<div class="${className}" aria-hidden="true"><img src="${asset.icon}" alt="" loading="lazy" onerror="this.parentElement.classList.add('missing-icon');this.remove()"><span class="icon-fallback">${fallback}</span></div>`;
     }
     function appScreenshotMarkup(app, index) {
