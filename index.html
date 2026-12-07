@@ -478,7 +478,7 @@
           <section class="glass-card settings-card"><h3>Data and preferences</h3><p class="settings-desc">Your favourites, recent apps and preferences stay in this browser.</p>
             <div class="setting-row"><div class="setting-info"><strong>Export MirOne settings</strong><span>Download a JSON backup of favourites and display preferences.</span></div><button class="soft-button" id="exportData">Export</button></div>
             <div class="setting-row"><div class="setting-info"><strong>Reset appearance</strong><span>Restore Light theme and default visual effects.</span></div><button class="soft-button" id="resetAppearance">Reset</button></div>
-            <div class="setting-row"><div class="setting-info"><strong>Clear recent apps</strong><span>Remove the local recently opened list.</span></div><button class="soft-button" id="clearRecent">Clear</button></div>
+            <div class="setting-row"><div class="setting-info"><strong>Clear app history</strong><span>Remove recently opened apps and local launch counts.</span></div><button class="soft-button" id="clearRecent">Clear</button></div>
             <div class="setting-row"><div class="setting-info"><strong>Reset all preferences</strong><span>Restore all display and behaviour settings to their defaults.</span></div><button class="soft-button" id="resetAllPrefs">Reset all</button></div>
           </section>
         </div>
@@ -1231,8 +1231,6 @@
       return `<figure class="app-screenshot"><img src="${src}" alt="${esc(app.name)} screenshot ${index+1}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="screenshot-empty" hidden><span>Preview ${index+1}</span><small>Add ${src}</small></div></figure>`;
     }
     const NEWS = [
-  {"date":"07-12-2026 • 20-app milestone","title":"🎉 MirOne reaches 20 apps — Minecraft Website joins the ecosystem","body":"MirOne has reached a new milestone: 20 apps in one connected ecosystem. Minecraft Website is the newest addition to the catalogue, while the complete collection can now be explored from one place.","subhead":"The 20-app milestone:","points":["Minecraft Website joins the Games collection as app number 20.","Browse all 20 destinations from Explore and find them with Smart Search.","Use Created sorting to browse the catalogue by its confirmed creation order.","Keep favourite apps close and revisit recently opened experiences from Home."],"link":{"label":"Open Minecraft Website","url":"https://supermanmubashir-png.github.io/minecraft-website/"}}
-  ,
   {
     "date": "10-12-2026 • New utility",
     "title": "🧮 Calculator joins MirOne Utilities",
@@ -1278,6 +1276,7 @@
       "url": "https://supermanmubashir-png.github.io/RLS/"
     }
   },
+{"date":"07-12-2026 • 20-app milestone","title":"🎉 MirOne reaches 20 apps — Minecraft Website joins the ecosystem","body":"MirOne has reached a new milestone: 20 apps in one connected ecosystem. Minecraft Website is the newest addition to the catalogue, while the complete collection can now be explored from one place.","subhead":"The 20-app milestone:","points":["Minecraft Website joins the Games collection as app number 20.","Browse all 20 destinations from Explore and find them with Smart Search.","Use Created sorting to browse the catalogue by its confirmed creation order.","Keep favourite apps close and revisit recently opened experiences from Home."],"link":{"label":"Open Minecraft Website","url":"https://supermanmubashir-png.github.io/minecraft-website/"}},
   {
     "date": "07-11-2026 • Personalisation update",
     "title": "🎨 More ways to personalise MirOne",
@@ -1770,7 +1769,7 @@
     $('rememberTab').addEventListener('change',e=>savePref('rememberTab',e.target.checked));$('cornerStyleSelect').addEventListener('change',e=>savePref('cornerStyle',e.target.value));$('uiDensitySelect').addEventListener('change',e=>savePref('uiDensity',e.target.value));$('accentSelect').addEventListener('change',e=>savePref('accentPreset',e.target.value));$('launchMode').addEventListener('change',e=>{savePref('launchMode',e.target.value);updateDetailOpenLabel()});$('densityOptions').addEventListener('click',e=>{const btn=e.target.closest('[data-density]');if(!btn)return;savePref('particleDensity',Number(btn.dataset.density));showToast('Particle density updated')});
     $('resetAppearance').addEventListener('click',()=>{prefs={...prefs,...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('Appearance restored to defaults')});
     $('resetAllPrefs').addEventListener('click',()=>{prefs={...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('All preferences restored to defaults')});
-    $('clearRecent').addEventListener('click',()=>{recent=[];persist();renderApps();showToast('Recent apps cleared')});
+    $('clearRecent').addEventListener('click',()=>{recent=[];openStats={};persist();renderApps();showToast('App history cleared')});
     $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'3.0.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent,openStats};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
 
     // Exact-reference particle canvas: 0.8–3.3px particles, original velocity and opacity ranges.
