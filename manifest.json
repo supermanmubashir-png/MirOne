@@ -2,7 +2,7 @@
   "id": "./",
   "name": "MirOne — One Connected Ecosystem",
   "short_name": "MirOne",
-  "description": "Discover and launch 19 apps, including games and utilities, across the MirOne ecosystem.",
+  "description": "Discover and launch 20 apps, including games and utilities, including Minecraft Website, across the MirOne ecosystem.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
