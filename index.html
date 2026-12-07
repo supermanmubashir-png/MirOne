@@ -319,7 +319,28 @@
     .detail-open-button{flex:0 0 min(42%,260px)}
     @media(max-width:650px){body[data-layout="grid"] .app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-layout="grid"] .app-card{aspect-ratio:1/1;padding:12px}body[data-layout="grid"] .app-card-copy p{-webkit-line-clamp:3;font-size:10px}body[data-layout="list"] .app-card{min-height:104px;padding:11px;gap:10px}body[data-layout="list"] .app-card-main{gap:10px}body[data-layout="list"] .app-icon{width:48px;height:48px}body[data-layout="list"] .app-card-actions{flex-direction:row}.detail-bottom-bar{width:100%;left:0;right:0;transform:none;padding-left:14px;padding-right:14px}.detail-bottom-label span{max-width:48vw;line-height:1.35}.detail-open-button{flex:0 0 42%;min-width:0}}
     @media(max-width:370px){body[data-layout="grid"] .app-card{padding:10px}body[data-layout="grid"] .app-card-copy p{font-size:9px}body[data-layout="list"] .app-card-copy p{display:-webkit-box}}
-  </style>
+  
+    /* MirOne motion system: consistent, subtle transitions across the interface. */
+    @keyframes mironeTabEnter{from{opacity:0;transform:translate3d(0,14px,0) scale(.995);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+    @keyframes mironeCardEnter{from{opacity:0;transform:translate3d(0,13px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+    .page.page-animate{animation:mironeTabEnter .42s cubic-bezier(.2,.75,.25,1) both}
+    .page.page-animate .app-card,.page.page-animate .news-card,.page.page-animate .settings-card,.page.page-animate .about-card{animation:mironeCardEnter .42s cubic-bezier(.2,.75,.25,1) both}
+    .page.page-animate .app-card:nth-child(2),.page.page-animate .news-card:nth-child(2),.page.page-animate .settings-card:nth-child(2){animation-delay:35ms}
+    .page.page-animate .app-card:nth-child(3),.page.page-animate .news-card:nth-child(3),.page.page-animate .settings-card:nth-child(3){animation-delay:70ms}
+    .page.page-animate .app-card:nth-child(4),.page.page-animate .news-card:nth-child(4),.page.page-animate .settings-card:nth-child(4){animation-delay:105ms}
+    .page.page-animate .app-card:nth-child(5),.page.page-animate .news-card:nth-child(5),.page.page-animate .settings-card:nth-child(5){animation-delay:140ms}
+    button,a,.glass-card,.app-card,.theme-option,.layout-choice,.setting-row,.news-card,.detail-open-button,.bottom-dock,.nav-item,input,select,textarea{transition:transform .24s cubic-bezier(.2,.75,.25,1),opacity .22s ease,background-color .24s ease,border-color .24s ease,box-shadow .26s ease,color .22s ease}
+    button:active,.layout-choice:active,.theme-option:active,.app-card:active{transform:scale(.975)}
+    .glass-card,.app-card,.news-card,.settings-card,.about-card{will-change:transform,opacity}
+    .nav-item{transition:transform .28s cubic-bezier(.2,.8,.2,1),background .24s ease,color .24s ease,box-shadow .24s ease}
+    .nav-item.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent),0 5px 16px color-mix(in srgb,var(--accent) 12%,transparent)}
+    .nav-item:active{transform:scale(.94)}
+    .app-card:hover,.news-card:hover,.settings-card:hover,.about-card:hover{transform:translateY(-3px)}
+    .setting-row:focus-within,.layout-choice:focus-visible,.theme-option:focus-visible{box-shadow:0 0 0 3px var(--accent-soft)}
+    input,select,textarea{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+    .detail-bottom-bar{transition:transform .3s cubic-bezier(.2,.75,.25,1),opacity .25s ease,box-shadow .25s ease}
+    @media(prefers-reduced-motion:reduce){.page.page-animate,.page.page-animate *{animation:none!important;scroll-behavior:auto!important}button,a,.glass-card,.app-card,.theme-option,.layout-choice,.setting-row,.news-card,.detail-open-button,.bottom-dock,.nav-item,input,select,textarea{transition:none!important}}
+</style>
 </head>
 <body data-theme="light" data-blur="balanced">
   <canvas id="particleCanvas" aria-hidden="true"></canvas>
@@ -1220,6 +1241,28 @@
     }
   },
   {
+    "date": "07-11-2026 • Personalisation update",
+    "title": "🎨 More ways to personalise MirOne",
+    "body": "MirOne's appearance options bring more control over the way the app catalogue and interface look and feel.",
+    "subhead": "Personalisation highlights:",
+    "points": [
+      "Choose from the available colour themes.",
+      "Switch between square and rectangle app cards.",
+      "Adjust visual effects and use Simple Mode for a calmer interface."
+    ]
+  },
+  {
+    "date": "06-11-2026 • Discovery update",
+    "title": "🧭 A clearer way to explore MirOne",
+    "body": "MirOne continues refining app discovery so the growing ecosystem is easier to browse and navigate.",
+    "subhead": "Explore highlights:",
+    "points": [
+      "Browse the catalogue by category or search by app name and task.",
+      "Open app details to review descriptions and available features.",
+      "Use Ask UtiliX to find a matching app from the MirOne catalogue."
+    ]
+  },
+  {
     "date": "05-11-2026 • Ecosystem update",
     "title": "⚡ UtiliX profile and app discovery refreshed",
     "body": "MirOne's UtiliX listing and local Ask UtiliX app finder have been refreshed to describe the wider everyday-help experience and recognise more tasks across the expanded ecosystem.",
@@ -1544,7 +1587,7 @@
     const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(prefs));localStorage.setItem(FAV,JSON.stringify(favorites));localStorage.setItem(RECENT,JSON.stringify(recent))}catch{showToast('This browser could not save the setting.')}};
     function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
     function vibrate(){if(prefs.haptics&&'vibrate'in navigator)navigator.vibrate(10)}
-    function setPage(page){if(!['home','explore','ask','settings','about'].includes(page))page='home';if(prefs.rememberTab){try{localStorage.setItem('mirone.lastTab.v1',page)}catch{}}document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));document.querySelectorAll('.nav-item').forEach(el=>{const active=el.dataset.tab===page;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.title=(page==='home'?'MirOne':page==='ask'?'Ask UtiliX':page[0].toUpperCase()+page.slice(1)+' · MirOne');window.scrollTo({top:0,behavior:prefs.motionEnabled?'smooth':'auto'});if(page==='settings')syncSettingsUI();}
+    function setPage(page){if(!['home','explore','ask','settings','about'].includes(page))page='home';if(prefs.rememberTab){try{localStorage.setItem('mirone.lastTab.v1',page)}catch{}}const nextPage=$('page-'+page);const changed=!!nextPage&&!nextPage.classList.contains('active');document.querySelectorAll('.page').forEach(el=>{el.classList.toggle('active',el===nextPage);el.classList.remove('page-animate')});if(changed&&nextPage&&prefs.motionEnabled&&!prefs.simpleMode&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){void nextPage.offsetWidth;nextPage.classList.add('page-animate')}document.querySelectorAll('.nav-item').forEach(el=>{const active=el.dataset.tab===page;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.title=(page==='home'?'MirOne':page==='ask'?'Ask UtiliX':page[0].toUpperCase()+page.slice(1)+' · MirOne');window.scrollTo({top:0,behavior:prefs.motionEnabled?'smooth':'auto'});if(page==='settings')syncSettingsUI();}
     document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{vibrate();setPage(btn.dataset.tab)}));
     document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>setPage(btn.dataset.go)));
     $('headerSearch').addEventListener('click',()=>{setPage('explore');setTimeout(()=>$('exploreSearch').focus(),80)});
