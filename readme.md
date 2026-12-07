@@ -6,17 +6,17 @@ MirOne is the central discovery and launch hub for the MirOne ecosystem. Explore
 
 ## Catalogue
 
-MirOne includes 16 apps: MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight and Clock.
+MirOne includes 19 apps: MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight, Clock, Real Life Simulator, Troll Devil and Calculator.
 
-The five newest apps open at their live GitHub Pages destinations. Their GitHub source repositories are linked separately from each app's detail page. Embedded viewing depends on whether the destination permits framing; use the external fallback if needed.
+The newest apps open at their live GitHub Pages destinations. App details provide a single launch action; embedded viewing depends on whether each destination permits framing, with an external fallback available in the workspace.
 
 ## Features
 
-- Day-wise news archive: new ecosystem announcements continue from 31 October through 5 November 2026, one dated update per day
+- Day-wise news archive: three separate announcements dated 8, 9 and 10 December 2026, one per day
 
 - Home, Explore, Ask UtiliX, Settings and About
 - Search, category filters, favourites and recent apps
-- Local Ask UtiliX matching for all 16 apps; no API key or backend
+- Local Ask UtiliX matching for all 19 apps; no API key or backend
 - App detail pages with one floating, fixed-position Open action
 - Square app cards and wide rectangle app cards
 - 18 selectable themes, Simple Mode, accent colours, card icon size, spacing, roundness and interface density
@@ -50,7 +50,10 @@ MirOne/
     ├── cameraicon.png / camera1.png / camera2.png
     ├── compassicon.png / compass1.png / compass2.png
     ├── flashlighticon.png / flashlight1.png / flashlight2.png
-    └── clockicon.png / clock1.png / clock2.png
+    ├── clockicon.png / clock1.png / clock2.png
+    ├── rlsicon.png / rls1.png / rls2.png
+    ├── trolldevilicon.png / trolldevil1.png / trolldevil2.png
+    └── calculatoricon.png / calculator1.png / calculator2.png
 ```
 
 ## Assets
