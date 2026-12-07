@@ -12,7 +12,9 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 
 ## Features
 
-- Day-wise news archive: three separate announcements dated 8, 9 and 10 December 2026, one per day
+- Smooth tab transitions and coordinated interface animations, with reduced-motion support
+
+- Day-wise news archive: separate daily announcements, including the restored 6 and 7 November 2026 entries and the December additions
 
 - Home, Explore, Ask UtiliX, Settings and About
 - Search, category filters, favourites and recent apps
