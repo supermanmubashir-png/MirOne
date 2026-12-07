@@ -107,6 +107,14 @@
     .home-search{margin-top:18px;max-width:680px}
     .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:17px}.quick-stat{padding:16px 17px}.quick-stat .stat-icon{font-size:17px}.quick-stat strong{display:block;font-size:20px;letter-spacing:-.7px;margin-top:10px}.quick-stat span:last-child{display:block;color:var(--muted);font-size:11px;margin-top:3px}
     .app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .milestone-panel{position:relative;overflow:hidden;margin-top:24px;padding:clamp(22px,4vw,36px);background:linear-gradient(115deg,var(--panel-strong),color-mix(in srgb,var(--accent) 13%,var(--panel)),var(--panel-strong));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:var(--shadow);isolation:isolate}
+    .milestone-panel:after{content:"";position:absolute;width:270px;height:270px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:50%;right:-55px;top:-105px;box-shadow:0 0 0 22px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 48px color-mix(in srgb,var(--accent) 4%,transparent);z-index:-1}
+    .milestone-topline,.milestone-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .milestone-kicker{font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
+    .milestone-count{padding:8px 12px;border-radius:99px;background:var(--accent);color:white;font-size:10px;font-weight:950;letter-spacing:.1em}
+    .milestone-panel h2{font-size:clamp(27px,4vw,42px);letter-spacing:-1.7px;margin:20px 0 8px;max-width:700px}.milestone-panel h2 span{color:var(--accent)}
+    .milestone-panel p{color:var(--muted);font-size:13px;line-height:1.7;max-width:650px;margin:0 0 18px}.milestone-actions>span{font-size:11px;color:var(--muted);font-weight:700}
+    .sort-control{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:11px;color:var(--muted);font-weight:800}.sort-control select{border:0;background:transparent;color:var(--text);font-weight:800;font-size:11px;max-width:180px;outline:0}
     .app-card{padding:18px;min-height:192px;display:flex;flex-direction:column;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;overflow:hidden}
     .app-card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow)}
     .app-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -246,8 +254,8 @@
     .app-icon.missing-icon .icon-fallback,.detail-app-icon.missing-icon .icon-fallback{opacity:1}
     .app-icon{background:var(--panel-strong)}
     .app-open-button{border:0;background:var(--accent-soft);color:var(--accent);padding:9px 12px;border-radius:12px;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap}
-    body[data-layout="list"] .app-grid{grid-template-columns:1fr;gap:11px}
-    body[data-layout="list"] .app-card{min-height:116px;flex-direction:row;align-items:center;gap:16px;padding:15px 18px}
+    body[data-layout="list"] .app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    body[data-layout="list"] .app-card{min-height:142px;flex-direction:row;align-items:center;gap:16px;padding:15px 18px}
     body[data-layout="list"] .app-card-main{flex-direction:row;align-items:center;gap:15px;flex:1}
     body[data-layout="list"] .app-icon{width:62px;height:62px;border-radius:19px}
     body[data-layout="list"] .app-card-copy h3{margin:0 0 5px;font-size:15px}
@@ -372,12 +380,14 @@
         </div>
 
         <div class="quick-grid" aria-label="Ecosystem summary">
-          <div class="glass-card quick-stat"><span class="stat-icon">▦</span><strong id="appCount">19</strong><span>Apps to explore</span></div>
+          <div class="glass-card quick-stat"><span class="stat-icon">▦</span><strong id="appCount">20</strong><span>Apps to explore</span></div>
           <div class="glass-card quick-stat"><span class="stat-icon">♡</span><strong id="favoriteCount">0</strong><span>Your favourites</span></div>
           <div class="glass-card quick-stat"><span class="stat-icon">↗</span><strong id="recentCount">0</strong><span>Recently opened</span></div>
           <div class="glass-card quick-stat"><span class="stat-icon">✦</span><strong>18</strong><span>Visual themes</span></div>
         </div>
 
+        <section class="glass-card milestone-panel" aria-label="20 apps milestone"><div class="milestone-topline"><span class="milestone-kicker">✦ Ecosystem milestone</span><span class="milestone-count">20 APPS</span></div><h2>20 apps. <span>One connected world.</span></h2><p>Minecraft Website joins MirOne. Discover, organise and launch the growing collection from one home.</p><div class="milestone-actions"><button class="primary-button" data-go="explore">Explore all 20 apps ↗</button><span>20 destinations · One ecosystem</span></div><div class="milestone-orbit" aria-hidden="true">✦</div></section>
+        <div class="section-head"><div><h3>Recently opened</h3><p>Pick up where you left off.</p></div><span class="category-tag" id="historyCount">0 launches</span></div><div class="app-grid" id="homeRecent"></div>
         <div class="section-head"><div><h3>Picked for the ecosystem</h3><p>A few places to start exploring.</p></div><button class="text-button" data-go="explore">View all apps ↗</button></div>
         <div class="app-grid" id="homeApps"></div>
 
@@ -387,7 +397,7 @@
 
       <section class="page" id="page-explore" aria-labelledby="exploreTitle">
         <p class="eyebrow">The ecosystem catalogue</p><h2 class="page-title" id="exploreTitle">Explore MirOne</h2><p class="page-subtitle">Find an app for what you want to do. Open it inside MirOne where supported, or launch it in a separate tab.</p>
-        <div class="explore-tools" style="margin-top:20px"><label class="search-field"><span class="search-icon">⌕</span><input id="exploreSearch" type="search" placeholder="Search apps, features or purposes..." aria-label="Search apps"></label><button class="soft-button" id="favoritesOnly">♡ Favourites</button></div>
+        <div class="explore-tools" style="margin-top:20px"><label class="search-field"><span class="search-icon">⌕</span><input id="exploreSearch" type="search" placeholder="Search apps, features or purposes..." aria-label="Search apps"></label><button class="soft-button" id="favoritesOnly">♡ Favourites</button><label class="sort-control"><span>Sort by</span><select id="sortApps" aria-label="Sort apps"><option value="created-oldest">Created · Oldest first</option><option value="created-newest">Created · Newest first</option><option value="name-az">Name · A–Z</option><option value="name-za">Name · Z–A</option><option value="recent">Recently opened</option><option value="most-opened">Most opened</option></select></label></div>
         <div class="filters" id="categoryFilters"><button class="filter-chip active" data-filter="all">All apps</button><button class="filter-chip" data-filter="games">Games</button><button class="filter-chip" data-filter="ai">AI</button><button class="filter-chip" data-filter="quran-reader">Quran Reader</button><button class="filter-chip" data-filter="quranic">Quranic</button><button class="filter-chip" data-filter="social">Social</button><button class="filter-chip" data-filter="productivity">Productivity</button><button class="filter-chip" data-filter="speedometer">Speedometer</button><button class="filter-chip" data-filter="os">OS</button><button class="filter-chip" data-filter="utility">Utilities</button></div>
         <div class="app-grid" id="exploreApps"></div>
         <div class="section-head"><div><h3>What’s new</h3><p>Announcements from the full MirCodeStudio archive.</p></div></div>
@@ -1162,8 +1172,35 @@
     ],
     "purpose": "Best suited to carrying out calculations in a dedicated calculator app."
   }
+,{
+  "id": "minecraft-website",
+  "name": "Minecraft Website",
+  "url": "https://supermanmubashir-png.github.io/minecraft-website/",
+  "icon": "⛏️",
+  "description": "A dedicated Minecraft-themed website experience in the MirOne ecosystem.",
+  "category": "games",
+  "categories": [
+    "games"
+  ],
+  "tags": [
+    "minecraft",
+    "minecraft website",
+    "game website",
+    "minecraft information",
+    "gaming"
+  ],
+  "keywords": [
+    "minecraft website",
+    "minecraft",
+    "minecraft site",
+    "minecraft information",
+    "minecraft gaming"
+  ],
+  "purpose": "Best suited to exploring the Minecraft website experience."
+}
 ];
     const APP_ASSETS = {
+      'minecraft-website': {icon:'assets/minecraftwebsiteicon.png', shots:['assets/minecraftwebsite1.png','assets/minecraftwebsite2.png']},
       'miros': {icon:'assets/mirosicon.png', shots:['assets/miros1.png','assets/miros2.png']},
       'syncbee': {icon:'assets/syncbeeicon.png', shots:['assets/syncbee1.png','assets/syncbee2.png']},
       'utilix': {icon:'assets/utilixicon.png', shots:['assets/utilix1.png','assets/utilix2.png']},
@@ -1194,6 +1231,8 @@
       return `<figure class="app-screenshot"><img src="${src}" alt="${esc(app.name)} screenshot ${index+1}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="screenshot-empty" hidden><span>Preview ${index+1}</span><small>Add ${src}</small></div></figure>`;
     }
     const NEWS = [
+  {"date":"07-12-2026 • 20-app milestone","title":"🎉 MirOne reaches 20 apps — Minecraft Website joins the ecosystem","body":"MirOne has reached a new milestone: 20 apps in one connected ecosystem. Minecraft Website is the newest addition to the catalogue, while the complete collection can now be explored from one place.","subhead":"The 20-app milestone:","points":["Minecraft Website joins the Games collection as app number 20.","Browse all 20 destinations from Explore and find them with Smart Search.","Use Created sorting to browse the catalogue by its confirmed creation order.","Keep favourite apps close and revisit recently opened experiences from Home."],"link":{"label":"Open Minecraft Website","url":"https://supermanmubashir-png.github.io/minecraft-website/"}}
+  ,
   {
     "date": "10-12-2026 • New utility",
     "title": "🧮 Calculator joins MirOne Utilities",
@@ -1565,25 +1604,28 @@
       "clock": ["Alarms", "Timers and countdowns", "Stopwatch", "World-time tools where available"],
       "real-life-simulator": ["Life-simulation game experience", "Browser-based gameplay", "Open the live simulation from MirOne"],
       "troll-devil": ["Troll-style game experience", "Challenge-focused gameplay", "Browser-based game launch"],
-      "calculator": ["Dedicated calculator utility", "Perform calculations in the browser", "Open directly from the MirOne catalogue"]
+      "calculator": ["Dedicated calculator utility", "Perform calculations in the browser", "Open directly from the MirOne catalogue"],
+      "minecraft-website": ["Minecraft-themed website experience", "Discoverable from MirOne Games", "Direct launch to the live website"]
     };
 
     const THEMES = [
       ['light','Light','#edf3fb','#ffffff','#5279dc'],['dark','Dark','#111827','#273246','#8da9ff'],['emerald','Emerald','#d9f0e5','#f6fff9','#138b68'],['gold','Gold','#efe2c5','#fff9e9','#ad812d'],['ocean','Ocean','#dceef8','#f8fdff','#167cae'],['violet','Violet','#e9e1f7','#fcf9ff','#7956ba'],['rose','Rose','#f5dfe8','#fff8fb','#c45c86'],['crimson','Crimson','#f2dce0','#fff8f9','#ba4358'],['sunset','Sunset','#f7e2d2','#fff9f3','#cb6a35'],['arctic','Arctic','#e1f1f7','#fbfeff','#4e91b5'],['amoled','AMOLED','#000000','#171a21','#8eacff'],['aurora','Aurora','#e8eafa','#f7f2fb','#7a72d7'],['midnight','Midnight','#10172a','#202d49','#8ba7ff'],['mint','Mint','#dff6ec','#f7fffb','#169b75'],['lavender','Lavender','#eee7fb','#fcfaff','#8b6bd1'],['coral','Coral','#ffebe4','#fffaf7','#df765d'],['graphite','Graphite','#252a33','#353d49','#c0cad8'],['sapphire','Sapphire','#e4edff','#f8faff','#326bd6']
     ];
-    const DEFAULTS = {theme:'light',appLayout:'grid',blur:'balanced',cardIconSize:50,cardSpacing:14,cardRoundness:24,textScale:1,highContrast:false,rememberTab:false,glassReflection:true,neonGlow:false,rainbowBorder:false,particlesEnabled:true,particleDensity:60,aurora:false,floatingOrbs:false,shootingStars:false,dynamicGradients:false,spotlight:false,cardTilt:true,magneticDock:true,rippleTouch:true,breathingGlow:false,launchMode:'inside',motionEnabled:true,haptics:false,shimmerEffects:true,floatingPulse:true,badgeOrbit:false,cornerStyle:'balanced',uiDensity:'comfortable',accentPreset:'theme'};
+    const DEFAULTS = {theme:'light',appLayout:'list',blur:'balanced',cardIconSize:50,cardSpacing:14,cardRoundness:24,textScale:1,highContrast:false,rememberTab:false,glassReflection:true,neonGlow:false,rainbowBorder:false,particlesEnabled:true,particleDensity:60,aurora:false,floatingOrbs:false,shootingStars:false,dynamicGradients:false,spotlight:false,cardTilt:true,magneticDock:true,rippleTouch:true,breathingGlow:false,launchMode:'inside',motionEnabled:true,haptics:false,shimmerEffects:true,floatingPulse:true,badgeOrbit:false,cornerStyle:'balanced',uiDensity:'comfortable',accentPreset:'theme'};
     const STORE='mirone.preferences.v2.5';
     const LEGACY_STORE='mirone.preferences.v1.2';
     const FAV='mirone.favourites.v1';
     const RECENT='mirone.recent.v1';
     const safeParse=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}};
-    let prefs={...DEFAULTS,...safeParse(LEGACY_STORE,{}),...safeParse(STORE,{})};if(!['grid','list'].includes(prefs.appLayout))prefs.appLayout='grid';
+    let prefs={...DEFAULTS,...safeParse(LEGACY_STORE,{}),...safeParse(STORE,{})};if(!['grid','list'].includes(prefs.appLayout))prefs.appLayout='list';
     let favorites=safeParse(FAV,[]);if(!Array.isArray(favorites))favorites=[];
     let recent=safeParse(RECENT,[]);if(!Array.isArray(recent))recent=[];
-    let activeFilter='all';let favOnly=false;let toastTimer;
+    let activeFilter='all';let favOnly=false;let sortMode='created-oldest';let toastTimer;
+    const CREATED_ORDER=['minecraft-website','quran-reader-plus','smart-notes','windows-12','speedometer','ayah-ai','speedometer-plus','utilix','syncbee','noor-al-quran','quran-hub','miros','filics','camera','compass','clock','flashlight','calculator','troll-devil','real-life-simulator'];
+    const OPEN_STATS_KEY='mirone.openStats.v1';let openStats=safeParse(OPEN_STATS_KEY,{});if(!openStats||typeof openStats!=='object'||Array.isArray(openStats))openStats={};
     const $=id=>document.getElementById(id);
     const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(prefs));localStorage.setItem(FAV,JSON.stringify(favorites));localStorage.setItem(RECENT,JSON.stringify(recent))}catch{showToast('This browser could not save the setting.')}};
+    const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(prefs));localStorage.setItem(FAV,JSON.stringify(favorites));localStorage.setItem(RECENT,JSON.stringify(recent));localStorage.setItem(OPEN_STATS_KEY,JSON.stringify(openStats))}catch{showToast('This browser could not save the setting.')}};
     function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
     function vibrate(){if(prefs.haptics&&'vibrate'in navigator)navigator.vibrate(10)}
     function setPage(page){if(!['home','explore','ask','settings','about'].includes(page))page='home';if(prefs.rememberTab){try{localStorage.setItem('mirone.lastTab.v1',page)}catch{}}const nextPage=$('page-'+page);const changed=!!nextPage&&!nextPage.classList.contains('active');document.querySelectorAll('.page').forEach(el=>{el.classList.toggle('active',el===nextPage);el.classList.remove('page-animate')});if(changed&&nextPage&&prefs.motionEnabled&&!prefs.simpleMode&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){void nextPage.offsetWidth;nextPage.classList.add('page-animate')}document.querySelectorAll('.nav-item').forEach(el=>{const active=el.dataset.tab===page;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.title=(page==='home'?'MirOne':page==='ask'?'Ask UtiliX':page[0].toUpperCase()+page.slice(1)+' · MirOne');window.scrollTo({top:0,behavior:prefs.motionEnabled?'smooth':'auto'});if(page==='settings')syncSettingsUI();}
@@ -1594,11 +1636,12 @@
     const CATEGORY_LABELS={ai:'AI',quranic:'Quranic','quran-reader':'Quran Reader',social:'Social',productivity:'Productivity',speedometer:'Speedometer',os:'OS',utility:'Utilities',games:'Games'};
     function appCard(app){const fav=favorites.includes(app.id);const tags=(app.categories||[app.category]).slice(0,3).map(cat=>`<span class="category-tag">${esc(CATEGORY_LABELS[cat]||cat)}</span>`).join('');return `<article class="glass-card app-card" data-app-card="${app.id}" data-details="${app.id}" role="button" tabindex="0" aria-label="View details for ${esc(app.name)}"><div class="app-card-main">${appIconMarkup(app)}<div class="app-card-copy"><h3>${esc(app.name)}</h3><p>${esc(app.description)}</p><div class="category-tags">${tags}</div></div></div><div class="app-card-actions"><button type="button" class="favorite-button ${fav?'active':''}" data-favorite="${app.id}" aria-label="${fav?'Remove':'Add'} ${esc(app.name)} ${fav?'from':'to'} favourites">${fav?'★':'☆'}</button><button type="button" class="app-open-button" data-details-button="${app.id}">Details ↗</button></div></article>`}
     function newsCard(news){let body=esc(news.body);if(news.link)body=body.replace(esc(news.link.label),`<a href="${esc(news.link.url)}" target="_blank" rel="noopener noreferrer">${esc(news.link.label)}</a>`);return `<article class="glass-card news-card"><span class="news-date">${esc(news.date)} · Archive</span><h3>${esc(news.title)}</h3><p>${body}</p>${news.subhead?`<p class="news-subhead">${esc(news.subhead)}</p>`:''}<ul class="news-points">${news.points.map(point=>`<li>${esc(point)}</li>`).join('')}</ul>${news.link?`<a class="news-link" href="${esc(news.link.url)}" target="_blank" rel="noopener noreferrer">Visit ${esc(news.link.label)} ↗</a>`:''}</article>`}
-    function renderApps(){const home=APPS.slice(0,3);$('homeApps').innerHTML=home.map(appCard).join('');$('exploreApps').innerHTML=APPS.filter(app=>(activeFilter==='all'||(app.categories||[app.category]).includes(activeFilter))&&(!favOnly||favorites.includes(app.id))&&matchesSearch(app,$('exploreSearch').value)).map(appCard).join('')||'<div class="glass-card empty-state no-results"><strong>No apps found</strong>Try another search or choose a different category.</div>';document.querySelectorAll('[data-favorite]').forEach(btn=>btn.addEventListener('click',event=>{event.stopPropagation();toggleFavorite(btn.dataset.favorite)}));document.querySelectorAll('[data-details]').forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('[data-favorite]'))return;showAppDetails(card.dataset.details)});card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showAppDetails(card.dataset.details)}})});$('appCount').textContent=APPS.length;$('favoriteCount').textContent=favorites.length;$('recentCount').textContent=recent.length}
+    function sortedApps(list){const copy=[...list],rank=id=>CREATED_ORDER.indexOf(id);if(sortMode==='created-oldest')return copy.sort((a,b)=>rank(a.id)-rank(b.id));if(sortMode==='created-newest')return copy.sort((a,b)=>rank(b.id)-rank(a.id));if(sortMode==='name-az')return copy.sort((a,b)=>a.name.localeCompare(b.name));if(sortMode==='name-za')return copy.sort((a,b)=>b.name.localeCompare(a.name));if(sortMode==='recent')return copy.sort((a,b)=>(recent.indexOf(a.id)<0?999:recent.indexOf(a.id))-(recent.indexOf(b.id)<0?999:recent.indexOf(b.id)));if(sortMode==='most-opened')return copy.sort((a,b)=>(openStats[b.id]?.count||0)-(openStats[a.id]?.count||0));return copy}
+    function renderApps(){const filtered=sortedApps(APPS.filter(app=>(activeFilter==='all'||(app.categories||[app.category]).includes(activeFilter))&&(!favOnly||favorites.includes(app.id))&&matchesSearch(app,$('exploreSearch').value)));$('homeApps').innerHTML=sortedApps(APPS).slice(0,3).map(appCard).join('');const recentApps=recent.map(id=>APPS.find(app=>app.id===id)).filter(Boolean);$('homeRecent').innerHTML=recentApps.length?recentApps.slice(0,6).map(appCard).join(''):'<div class="glass-card empty-state"><strong>No app history yet</strong>Apps you open will appear here.</div>';$('exploreApps').innerHTML=filtered.map(appCard).join('')||'<div class="glass-card empty-state no-results"><strong>No apps found</strong>Try another search or choose a different category.</div>';document.querySelectorAll('[data-favorite]').forEach(btn=>btn.addEventListener('click',event=>{event.stopPropagation();toggleFavorite(btn.dataset.favorite)}));document.querySelectorAll('[data-details]').forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('[data-favorite]'))return;showAppDetails(card.dataset.details)});card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showAppDetails(card.dataset.details)}})});$('appCount').textContent=APPS.length;$('favoriteCount').textContent=favorites.length;$('recentCount').textContent=recent.length;$('historyCount').textContent=Object.values(openStats).reduce((sum,item)=>sum+(item.count||0),0)+' launches'}
     function matchesSearch(app,query){if(!query)return true;const hay=[app.name,app.description,app.category,...(app.categories||[]),...app.tags,...app.keywords].join(' ').toLowerCase();return hay.includes(query.toLowerCase())}
     function renderNews(){const html=NEWS.map(newsCard).join('');$('homeNews').innerHTML=NEWS.slice(0,2).map(newsCard).join('');$('exploreNews').innerHTML=html}
     function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];persist();renderApps();showToast(favorites.includes(id)?'Added to favourites':'Removed from favourites');vibrate()}
-    $('exploreSearch').addEventListener('input',renderApps);$('categoryFilters').addEventListener('click',event=>{const chip=event.target.closest('[data-filter]');if(!chip)return;activeFilter=chip.dataset.filter;document.querySelectorAll('[data-filter]').forEach(el=>el.classList.toggle('active',el===chip));renderApps()});
+    $('exploreSearch').addEventListener('input',renderApps);$('sortApps').addEventListener('change',e=>{sortMode=e.target.value;renderApps()});$('categoryFilters').addEventListener('click',event=>{const chip=event.target.closest('[data-filter]');if(!chip)return;activeFilter=chip.dataset.filter;document.querySelectorAll('[data-filter]').forEach(el=>el.classList.toggle('active',el===chip));renderApps()});
     $('favoritesOnly').addEventListener('click',()=>{favOnly=!favOnly;$('favoritesOnly').classList.toggle('primary-button',favOnly);$('favoritesOnly').textContent=favOnly?'★ Favourites only':'♡ Favourites';renderApps()});
     function submitSearch(query){setPage('explore');$('exploreSearch').value=query;renderApps()}
     $('homeSearchGo').addEventListener('click',()=>submitSearch($('homeSearch').value.trim()));$('homeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')submitSearch(e.target.value.trim())});
@@ -1649,7 +1692,7 @@
       hint.textContent=inTab?'Opens the live app in a new browser tab':'Opens inside MirOne where supported; use the external fallback if blocked';
     }
     function closeAppDetails(){if(!$('appDetailScreen').classList.contains('open'))return;$('appDetailScreen').classList.remove('open');$('appDetailScreen').setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');document.body.style.overflow='';document.title='MirOne — Your connected ecosystem';activeDetailId=null;window.scrollTo({top:detailReturnScroll,behavior:prefs.motionEnabled?'smooth':'auto'})}
-    function recordOpen(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);persist();renderApps();vibrate()}
+    function recordOpen(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,20);const previous=openStats[id]||{count:0};openStats[id]={count:(previous.count||0)+1,lastOpened:new Date().toISOString()};persist();renderApps();vibrate()}
     function openAppExternal(id){const app=APPS.find(a=>a.id===id);if(!app)return;const opened=window.open(app.url,'_blank');if(!opened){showToast('Your browser blocked the new tab. Use the external link in the app workspace.');return}opened.opener=null;recordOpen(id);closeAppDetails();showToast('Opening '+app.name+' in a new tab')}
     function openApp(id,mode=prefs.launchMode){const app=APPS.find(a=>a.id===id);if(!app)return;if(mode==='tab'){openAppExternal(id);return}recordOpen(id);closeAppDetails();$('workspaceTitle').textContent=app.name;$('workspaceExternal').href=app.url;$('appFrame').src=app.url;$('workspace').classList.add('open');document.body.style.overflow='hidden'}
     function closeWorkspace(){$('workspace').classList.remove('open');$('appFrame').src='about:blank';document.body.style.overflow=''}
@@ -1728,7 +1771,7 @@
     $('resetAppearance').addEventListener('click',()=>{prefs={...prefs,...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('Appearance restored to defaults')});
     $('resetAllPrefs').addEventListener('click',()=>{prefs={...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('All preferences restored to defaults')});
     $('clearRecent').addEventListener('click',()=>{recent=[];persist();renderApps();showToast('Recent apps cleared')});
-    $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'2.8.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
+    $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'3.0.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent,openStats};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
 
     // Exact-reference particle canvas: 0.8–3.3px particles, original velocity and opacity ranges.
     const canvas=$('particleCanvas');const ctx=canvas.getContext('2d');let particles=[];let raf=0;
