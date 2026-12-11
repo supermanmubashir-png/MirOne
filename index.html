@@ -380,7 +380,7 @@
         </div>
 
         <div class="quick-grid" aria-label="Ecosystem summary">
-          <div class="glass-card quick-stat"><span class="stat-icon">▦</span><strong id="appCount">20</strong><span>Apps to explore</span></div>
+          <div class="glass-card quick-stat"><span class="stat-icon">▦</span><strong id="appCount">21</strong><span>Apps to explore</span></div>
           <div class="glass-card quick-stat"><span class="stat-icon">♡</span><strong id="favoriteCount">0</strong><span>Your favourites</span></div>
           <div class="glass-card quick-stat"><span class="stat-icon">↗</span><strong id="recentCount">0</strong><span>Recently opened</span></div>
           <div class="glass-card quick-stat"><span class="stat-icon">✦</span><strong>18</strong><span>Visual themes</span></div>
@@ -486,7 +486,7 @@
 
       <section class="page" id="page-about" aria-labelledby="aboutTitle">
         <p class="eyebrow">One family of independent products</p><h2 class="page-title" id="aboutTitle">About MirOne</h2><p class="page-subtitle">A unified home for the apps and experiences in the MirOne ecosystem.</p>
-        <div class="glass-card about-hero"><div class="about-logo"><img src="icon.png" alt="MirOne icon" onerror="this.style.display='none'"></div><div><h2>MirOne</h2><p>Discover your tools. Find the right fit. Open the experience you need — all from one connected hub.</p><span class="version-tag">MirOne 3.0 · 20-app milestone</span></div></div>
+        <div class="glass-card about-hero"><div class="about-logo"><img src="icon.png" alt="MirOne icon" onerror="this.style.display='none'"></div><div><h2>MirOne</h2><p>Discover your tools. Find the right fit. Open the experience you need — all from one connected hub.</p><span class="version-tag">MirOne 3.1 · 21-app milestone</span></div></div>
         <div class="about-grid">
           <section class="glass-card about-card"><h3>What is MirOne?</h3><p>MirOne is the central discovery and launch hub for the MirOne ecosystem. It brings independent apps into one organised place so people can understand what each product does, compare options and open the experience that fits their task.</p></section>
           <section class="glass-card about-card"><h3>Why MirOne exists</h3><p>The goal is to make a growing collection of useful web apps feel connected without forcing them into one giant application. Each product keeps its own purpose and identity, while MirOne provides a consistent place to find it.</p></section>
@@ -1197,6 +1197,43 @@
     "minecraft gaming"
   ],
   "purpose": "Best suited to exploring the Minecraft website experience."
+},
+{
+  "id": "67",
+  "name": "67",
+  "url": "https://supermanmubashir-png.github.io/67/",
+  "repo": "https://github.com/supermanmubashir-png/67",
+  "icon": "🔢",
+  "description": "67 — Shayaan's favourite number. A playful number-themed reveal experience.",
+  "category": "games",
+  "categories": [
+    "games"
+  ],
+  "tags": [
+    "67",
+    "sixty seven",
+    "Shayaan",
+    "Shayaan's favourite number",
+    "favourite number",
+    "number reveal",
+    "countdown",
+    "number website"
+  ],
+  "keywords": [
+    "67",
+    "sixty seven",
+    "sixty-seven",
+    "shayaan",
+    "shayaan67",
+    "shayaan's favourite number",
+    "shayaan favourite number",
+    "favourite number",
+    "favorite number",
+    "number reveal",
+    "67 reveal",
+    "67 website"
+  ],
+  "purpose": "Best suited to enjoying the 67 reveal experience — Shayaan's favourite number."
 }
 ];
     const APP_ASSETS = {
@@ -1231,6 +1268,14 @@
       return `<figure class="app-screenshot"><img src="${src}" alt="${esc(app.name)} screenshot ${index+1}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="screenshot-empty" hidden><span>Preview ${index+1}</span><small>Add ${src}</small></div></figure>`;
     }
     const NEWS = [
+  {
+    "date": "11-12-2026 • New experience",
+    "title": "🔢 67 joins MirOne — Shayaan’s favourite number",
+    "body": "The number 67 now has its own place in MirOne! This playful reveal experience celebrates Shayaan’s favourite number.",
+    "subhead": "What’s new:",
+    "points": ["67 is listed as a new experience in the MirOne Games collection.","The app description recognises 67 as Shayaan’s favourite number.","Find it by searching 67, sixty seven, or Shayaan in Explore and Ask UtiliX."],
+    "link": {"label": "Open 67", "url": "https://supermanmubashir-png.github.io/67/"}
+  },
   {
     "date": "10-12-2026 • New utility",
     "title": "🧮 Calculator joins MirOne Utilities",
@@ -1581,7 +1626,8 @@
       "clock": "Clock brings everyday time tools such as alarms, timers and stopwatch functions into one mobile-friendly experience.",
       "real-life-simulator": "Real Life Simulator is a browser-based game listed in MirOne's Games category. Open its live destination to explore the simulation experience.",
       "troll-devil": "Troll Devil is a browser game in MirOne's Games category, presented as a playful, challenge-focused experience. Its live destination contains the game's actual mechanics.",
-      "calculator": "Calculator is a dedicated browser-based calculation utility in the MirOne catalogue."
+      "calculator": "Calculator is a dedicated browser-based calculation utility in the MirOne catalogue.",
+      "67": "67 is Shayaan’s favourite number, presented as a playful countdown and reveal experience."
     };
 
     const APP_FEATURES = {
@@ -1604,6 +1650,7 @@
       "real-life-simulator": ["Life-simulation game experience", "Browser-based gameplay", "Open the live simulation from MirOne"],
       "troll-devil": ["Troll-style game experience", "Challenge-focused gameplay", "Browser-based game launch"],
       "calculator": ["Dedicated calculator utility", "Perform calculations in the browser", "Open directly from the MirOne catalogue"],
+      "67": ["Shayaan’s favourite number", "A playful number-themed reveal experience", "Countdown and reveal presentation"],
       "minecraft-website": ["Minecraft-themed website experience", "Discoverable from MirOne Games", "Direct launch to the live website"]
     };
 
@@ -1620,7 +1667,7 @@
     let favorites=safeParse(FAV,[]);if(!Array.isArray(favorites))favorites=[];
     let recent=safeParse(RECENT,[]);if(!Array.isArray(recent))recent=[];
     let activeFilter='all';let favOnly=false;let sortMode='created-oldest';let toastTimer;
-    const CREATED_ORDER=['minecraft-website','quran-reader-plus','smart-notes','windows-12','speedometer','ayah-ai','speedometer-plus','utilix','syncbee','noor-al-quran','quran-hub','miros','filics','camera','compass','clock','flashlight','calculator','troll-devil','real-life-simulator'];
+    const CREATED_ORDER=['minecraft-website','quran-reader-plus','smart-notes','windows-12','speedometer','ayah-ai','speedometer-plus','utilix','syncbee','noor-al-quran','quran-hub','miros','filics','camera','compass','clock','flashlight','calculator','troll-devil','real-life-simulator','67'];
     const OPEN_STATS_KEY='mirone.openStats.v1';let openStats=safeParse(OPEN_STATS_KEY,{});if(!openStats||typeof openStats!=='object'||Array.isArray(openStats))openStats={};
     const $=id=>document.getElementById(id);
     const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -1770,7 +1817,7 @@
     $('resetAppearance').addEventListener('click',()=>{prefs={...prefs,...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('Appearance restored to defaults')});
     $('resetAllPrefs').addEventListener('click',()=>{prefs={...DEFAULTS};persist();applyPrefs();syncSettingsUI();showToast('All preferences restored to defaults')});
     $('clearRecent').addEventListener('click',()=>{recent=[];openStats={};persist();renderApps();showToast('App history cleared')});
-    $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'3.0.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent,openStats};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
+    $('exportData').addEventListener('click',()=>{const payload={product:'MirOne',version:'3.1.0',exportedAt:new Date().toISOString(),preferences:prefs,favourites:favorites,recent,openStats};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mirone-settings-backup.json';a.click();URL.revokeObjectURL(url);showToast('Backup exported')});
 
     // Exact-reference particle canvas: 0.8–3.3px particles, original velocity and opacity ranges.
     const canvas=$('particleCanvas');const ctx=canvas.getContext('2d');let particles=[];let raf=0;
