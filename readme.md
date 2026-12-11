@@ -6,7 +6,7 @@ MirOne is the central discovery and launch hub for the MirOne ecosystem. Explore
 
 ## Catalogue
 
-MirOne includes 20 apps: Minecraft Website,  MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight, Clock, Real Life Simulator, Troll Devil and Calculator.
+MirOne includes 21 apps: 67 (Shayaan’s favourite number), Minecraft Website,  MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight, Clock, Real Life Simulator, Troll Devil and Calculator.
 
 The newest apps open at their live GitHub Pages destinations. App details provide a single launch action; embedded viewing depends on whether each destination permits framing, with an external fallback available in the workspace.
 
@@ -17,10 +17,11 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 - Day-wise news archive: separate daily announcements, including the restored 6 and 7 November 2026 entries and the December additions
 
 - Home, Explore, Ask UtiliX, Settings and About
-- Search, category filters, favourites, a persistent 20-app launch history and per-app launch counts
+- Search, category filters, favourites, a persistent 21-app launch history and per-app launch counts
 - Confirmed Created sorting (oldest/newest), name sorting, recently opened and most-opened sorting
-- 20-app milestone home feature and a dedicated Minecraft Website launch card
-- Local Ask UtiliX matching for all 20 apps; no API key or backend
+- 21-app milestone home feature and dedicated Minecraft Website and 67 launch cards
+- 67 app profile and announcement: Shayaan’s favourite number
+- Local Ask UtiliX matching for all 21 apps; no API key or backend
 - App detail pages with one floating, fixed-position Open action
 - Square app cards and wide rectangle app cards
 - 18 selectable themes, Simple Mode, accent colours, card icon size, spacing, roundness and interface density
