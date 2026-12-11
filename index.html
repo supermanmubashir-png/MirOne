@@ -1261,10 +1261,12 @@
     function appIconMarkup(app, className='app-icon') {
       const asset = APP_ASSETS[app.id];
       const fallback = esc(app.icon || app.name.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase());
+      if (!asset || !asset.icon) return `<div class="${className} missing-icon" aria-hidden="true"><span class="icon-fallback">${fallback}</span></div>`;
       return `<div class="${className}" aria-hidden="true"><img src="${asset.icon}" alt="" loading="lazy" onerror="this.parentElement.classList.add('missing-icon');this.remove()"><span class="icon-fallback">${fallback}</span></div>`;
     }
     function appScreenshotMarkup(app, index) {
-      const src = APP_ASSETS[app.id].shots[index];
+      const src = APP_ASSETS[app.id]?.shots?.[index];
+      if (!src) return `<figure class="app-screenshot"><div class="screenshot-empty"><span>${esc(app.name)} preview</span><small>Preview image not added yet.</small></div></figure>`;
       return `<figure class="app-screenshot"><img src="${src}" alt="${esc(app.name)} screenshot ${index+1}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="screenshot-empty" hidden><span>Preview ${index+1}</span><small>Add ${src}</small></div></figure>`;
     }
     const NEWS = [
