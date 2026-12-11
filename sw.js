@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mirone-shell-v3.1.0';
+const CACHE_NAME = 'mirone-shell-v3.1.1';
 const CORE_FILES = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -21,17 +21,25 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (request.mode === 'navigate') {
+      try {
+        const response = await fetch(request, { cache: 'no-store' });
+        if (response && response.ok) cache.put('./index.html', response.clone()).catch(() => {});
+        return response;
+      } catch (error) {
+        return (await caches.match('./index.html')) || Response.error();
+      }
+    }
     const cached = await caches.match(request);
     if (cached) return cached;
     try {
       const response = await fetch(request);
       if (response && response.ok && (request.destination === 'image' || request.destination === 'style' || request.destination === 'script')) {
-        const cache = await caches.open(CACHE_NAME);
         cache.put(request, response.clone()).catch(() => {});
       }
       return response;
     } catch (error) {
-      if (request.mode === 'navigate') return (await caches.match('./index.html')) || Response.error();
       throw error;
     }
   })());
