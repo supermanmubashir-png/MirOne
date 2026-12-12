@@ -19,16 +19,17 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 - Home, Explore, Settings and About; the UtiliX-powered app finder is embedded in Home
 - Search, category filters, favourites, a persistent 21-app launch history and per-app launch counts
 - Confirmed Created sorting (oldest/newest), name sorting, recently opened and most-opened sorting
-- MirOne 4.1 Mega Home with immersive hero, rotating spotlight, quick launch, recently opened apps, previews of the four newest apps and two latest news items, statistics and embedded app finder
+- MirOne 4.1.1 Mega Home with immersive hero, rotating spotlight, quick launch, recently opened apps, previews of the four newest apps and two latest news items, statistics and embedded app finder
 - 67 app profile and announcement: Shayaan’s favourite number
 - Local Ask UtiliX matching for all 21 apps; no API key or backend
 - App detail pages with descriptions, features, direct website links, optional repository links and one fixed Open action
 - Screenshot galleries removed from app details
 - Mandatory device-local accounts, instant account switching and separate per-account preferences/favourites/history
 - Manual JSON backup export and validated import
-- Ratings and reviews removed in MirOne 4.1.0
+- Ratings and reviews removed in MirOne 4.1.1.1
+- Explore has a One UI 9-inspired upper tab bar for News and Apps, keeping the two discovery areas separate
 - Four selectable Explore layouts: category sections with rectangular cards, continuous catalogue, category-based browsing and Play Store-style rows
-- Explore opens with latest news followed by the complete app catalogue; Home previews only the newest four apps and latest two news items
+- Explore opens on News by default; the Apps tab contains search, filters, sorting and the complete catalogue. Home previews only the newest four apps and latest two news items
 - App launches default to a new browser tab, with an optional in-app workspace setting
 - 18 selectable themes, Simple Mode, accent colours, card icon size, spacing, roundness and interface density
 - Adjustable glass blur, reflections, particles, ambient effects, motion, text size and high contrast
@@ -72,7 +73,7 @@ MirOne/
 
 - Keep MirOne's existing PWA `icon.png` at the project root.
 - Each app uses a static icon at `assets/<app>icon.png`.
-- Screenshot assets are not displayed by MirOne 4.1 app detail pages.
+- Screenshot assets are not displayed by MirOne 4.1.1 app detail pages.
 - Keep the `assets` folder beside `index.html`.
 - Missing app artwork displays a text fallback until the matching image is uploaded.
 
