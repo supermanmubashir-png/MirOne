@@ -2137,6 +2137,7 @@ account:{groups:[['Profile preferences',[['v413_account_1','Keep Home layout per
     const oldRenderApps=renderApps;renderApps=function(){oldRenderApps();v4RenderQuickLaunch()};
     function v4Clock(){const now=new Date();$('megaClock').textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});$('megaDate').textContent=now.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long',year:'numeric'})}v4Clock();setInterval(v4Clock,30000);
     v4UpdateProfile();
+    try{if(!localStorage.getItem('mirone.v413.appsFirstMigrated')){prefs.exploreDefaultTab='apps';v4Accounts.forEach(a=>{a.data=a.data||{};a.data.prefs=a.data.prefs||{};a.data.prefs.exploreDefaultTab='apps'});localStorage.setItem('mirone.v413.appsFirstMigrated','1');persist();v4SaveAccounts()}}catch{}
     if(!v4Active||!v4Current()){v4ShowGate()}else{const a=v4Current(),d=a.data||{};prefs={...DEFAULTS,...(d.prefs||prefs)};favorites=Array.isArray(d.favorites)?d.favorites:favorites;recent=Array.isArray(d.recent)?d.recent:recent;openStats=d.openStats&&typeof d.openStats==='object'?d.openStats:openStats;persist();applyPrefs();syncSettingsUI();renderApps();v4UpdateProfile()}
     window.addEventListener('beforeunload',v4SaveActive);
 
