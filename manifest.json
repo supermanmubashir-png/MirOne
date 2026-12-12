@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "MirOne — One Connected Ecosystem",
+  "name": "MirOne 4.0 — One Connected Ecosystem",
   "short_name": "MirOne",
-  "description": "Discover and launch 21 apps, including games and utilities, including Minecraft Website and 67 — Shayaan’s favourite number — across the MirOne ecosystem.",
+  "description": "Explore 21 apps, manage local profiles, personalise your mega dashboard and discover the MirOne ecosystem.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f8fafc",
-  "theme_color": "#f8fafc",
+  "theme_color": "#edf3fb",
   "icons": [
     {
       "src": "icon.png",
