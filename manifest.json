@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MirOne 4.0 — One Connected Ecosystem",
+  "name": "MirOne 4.1 — One Connected Ecosystem",
   "short_name": "MirOne",
-  "description": "Explore 21 apps, manage local profiles, personalise your mega dashboard and discover the MirOne ecosystem.",
+  "description": "Discover the complete app catalogue and latest ecosystem news, personalise your dashboard and manage local profiles.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
