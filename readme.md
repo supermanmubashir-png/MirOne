@@ -12,8 +12,8 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 
 ## Features
 
-- MirOne 4.1.2 Settings redesigned as dedicated category pages with Back navigation, instant settings search and automatically saved per-account preferences
-- Privacy & Security, Storage & Backup, and About & Support pages with local-data information, backup actions, version details, changelog and help links
+- MirOne 4.1.2 Settings organised into Personalisation, Apps & Experience, Account & Privacy, and Help & Information groups, with 13 dedicated category pages, 30 additional preferences, instant search, Back navigation and automatic per-account saving
+- Expanded Explore, Notifications, Accessibility, Performance and Language & Region settings, alongside Privacy & Security, Storage & Backup, and About & Support pages
 
 - Smooth tab transitions and coordinated interface animations, with reduced-motion support
 
