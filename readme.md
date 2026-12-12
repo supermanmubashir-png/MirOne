@@ -12,7 +12,12 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 
 ## Features
 
-- MirOne 4.1.2 Settings organised into Personalisation, Apps & Experience, Account & Privacy, and Help & Information groups, with 13 dedicated category pages, 30 additional preferences, instant search, Back navigation and automatic per-account saving
+- MirOne 4.1.3 massive upgrade: dual-entry visual Home Editor (Home button and Settings), drag-and-drop section ordering, visibility controls, presets, undo/reset, quick appearance controls and per-account layout persistence.
+- Explore opens on Apps by default, with News second; newest-first is the default across Home and the complete app catalogue.
+- 126 additional searchable, automatically saved preferences across 12 settings groups.
+- 13 December 2026 release announcement describing the 4.1.3 upgrade.
+
+- MirOne 4.1.3 Settings organised into Personalisation, Apps & Experience, Account & Privacy, and Help & Information groups, with 13 dedicated category pages, 30 additional preferences, instant search, Back navigation and automatic per-account saving
 - Expanded Explore, Notifications, Accessibility, Performance and Language & Region settings, alongside Privacy & Security, Storage & Backup, and About & Support pages
 
 - Smooth tab transitions and coordinated interface animations, with reduced-motion support
@@ -21,18 +26,18 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 
 - Home, Explore, Settings and About; the UtiliX-powered app finder is embedded in Home
 - Search, category filters, favourites, a persistent 21-app launch history and per-app launch counts
-- Confirmed Created sorting (oldest/newest), name sorting, recently opened and most-opened sorting
-- MirOne 4.1.2 Mega Home with immersive hero, rotating spotlight, quick launch, recently opened apps, previews of the four newest apps and two latest news items, statistics and embedded app finder
+- Confirmed Created sorting (newest first by default; oldest first remains available), name sorting, recently opened and most-opened sorting
+- MirOne 4.1.3 Mega Home with immersive hero, rotating spotlight, quick launch, recently opened apps, previews of the four newest apps and two latest news items, statistics and embedded app finder
 - 67 app profile and announcement: Shayaan’s favourite number
 - Local Ask UtiliX matching for all 21 apps; no API key or backend
 - App detail pages with descriptions, features, direct website links, optional repository links and one fixed Open action
 - Screenshot galleries removed from app details
 - Mandatory device-local accounts, instant account switching and separate per-account preferences/favourites/history
 - Manual JSON backup export and validated import
-- Ratings and reviews removed in MirOne 4.1.2
+- Ratings and reviews removed in MirOne 4.1.3
 - Explore has a One UI 9-inspired upper tab bar for News and Apps, keeping the two discovery areas separate
 - Four selectable Explore layouts: category sections with rectangular cards, continuous catalogue, category-based browsing and Play Store-style rows
-- Explore opens on News by default; the Apps tab contains search, filters, sorting and the complete catalogue. Home previews only the newest four apps and latest two news items
+- Explore opens on Apps by default; the Apps tab contains search, filters, sorting and the complete catalogue. Home previews only the newest four apps and latest two news items
 - App launches default to a new browser tab, with an optional in-app workspace setting
 - 18 selectable themes, Simple Mode, accent colours, card icon size, spacing, roundness and interface density
 - Adjustable glass blur, reflections, particles, ambient effects, motion, text size and high contrast
@@ -76,7 +81,7 @@ MirOne/
 
 - Keep MirOne's existing PWA `icon.png` at the project root.
 - Each app uses a static icon at `assets/<app>icon.png`.
-- Screenshot assets are not displayed by MirOne 4.1.2 app detail pages.
+- Screenshot assets are not displayed by MirOne 4.1.3 app detail pages.
 - Keep the `assets` folder beside `index.html`.
 - Missing app artwork displays a text fallback until the matching image is uploaded.
 
