@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mirone-shell-v4.1.2-settings2';
+const CACHE_NAME = 'mirone-shell-v4.1.3-home-editor';
 const CORE_FILES = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
