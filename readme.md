@@ -2,7 +2,7 @@
 
 **One Ecosystem. Endless Possibilities.**
 
-MirOne is the central discovery and launch hub for the MirOne ecosystem. Explore app profiles, screenshots, features and announcements, use Ask UtiliX to find the right app, and launch experiences from one place.
+MirOne is the central discovery and launch hub for the MirOne ecosystem. Explore app profiles, descriptions, features, links and announcements, use Ask UtiliX to find the right app, and launch experiences from one place.
 
 ## Catalogue
 
@@ -16,18 +16,22 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 
 - Day-wise news archive: separate daily announcements, including the restored 6 and 7 November 2026 entries and the December additions
 
-- Home, Explore, Ask UtiliX, Settings and About
+- Home, Explore, Settings and About; the UtiliX-powered app finder is embedded in Home
 - Search, category filters, favourites, a persistent 21-app launch history and per-app launch counts
 - Confirmed Created sorting (oldest/newest), name sorting, recently opened and most-opened sorting
-- 21-app milestone home feature and dedicated Minecraft Website and 67 launch cards
+- MirOne 4.0 Mega Home with immersive hero, rotating spotlight, quick launch, discovery categories, statistics, news and embedded app finder
 - 67 app profile and announcement: Shayaan’s favourite number
 - Local Ask UtiliX matching for all 21 apps; no API key or backend
-- App detail pages with one floating, fixed-position Open action
+- App detail pages with descriptions, features, direct website links, optional repository links and one fixed Open action
+- Screenshot galleries removed from app details
+- Mandatory device-local accounts, instant account switching and separate per-account preferences/favourites/history
+- Manual JSON backup export and validated import
+- Online review UI prepared without fabricated ratings; a real authenticated review backend must be configured before shared reviews can go live
 - Square app cards and wide rectangle app cards
 - 18 selectable themes, Simple Mode, accent colours, card icon size, spacing, roundness and interface density
 - Adjustable glass blur, reflections, particles, ambient effects, motion, text size and high contrast
 - Responsive One UI-inspired bottom navigation
-- Local preferences, favourites and recent-app storage, including an optional remember-last-tab setting
+- Per-account local preferences, favourites and recent-app storage, including an optional remember-last-tab setting
 - PWA manifest and service worker
 
 ## Project structure
@@ -65,7 +69,7 @@ MirOne/
 
 - Keep MirOne's existing PWA `icon.png` at the project root.
 - Each app uses a static icon at `assets/<app>icon.png`.
-- Each app detail page expects two screenshots at `assets/<app>1.png` and `assets/<app>2.png`.
+- Screenshot assets are not displayed by MirOne 4.0 app detail pages.
 - Keep the `assets` folder beside `index.html`.
 - Missing app artwork displays a text fallback until the matching image is uploaded.
 
