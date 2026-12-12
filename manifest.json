@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MirOne 4.1.2 — One Connected Ecosystem",
+  "name": "MirOne 4.1.3 — One Connected Ecosystem",
   "short_name": "MirOne",
-  "description": "Explore the MirOne ecosystem with dedicated, searchable One UI-inspired settings pages.",
+  "description": "Explore the MirOne ecosystem with fully customisable Home screen, visual editor and expanded settings.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
