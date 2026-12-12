@@ -12,6 +12,9 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 
 ## Features
 
+- MirOne 4.1.2 Settings redesigned as dedicated category pages with Back navigation, instant settings search and automatically saved per-account preferences
+- Privacy & Security, Storage & Backup, and About & Support pages with local-data information, backup actions, version details, changelog and help links
+
 - Smooth tab transitions and coordinated interface animations, with reduced-motion support
 
 - Day-wise news archive: separate daily announcements, including the restored 6 and 7 November 2026 entries and the December additions
@@ -19,21 +22,21 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 - Home, Explore, Settings and About; the UtiliX-powered app finder is embedded in Home
 - Search, category filters, favourites, a persistent 21-app launch history and per-app launch counts
 - Confirmed Created sorting (oldest/newest), name sorting, recently opened and most-opened sorting
-- MirOne 4.1.1 Mega Home with immersive hero, rotating spotlight, quick launch, recently opened apps, previews of the four newest apps and two latest news items, statistics and embedded app finder
+- MirOne 4.1.2 Mega Home with immersive hero, rotating spotlight, quick launch, recently opened apps, previews of the four newest apps and two latest news items, statistics and embedded app finder
 - 67 app profile and announcement: Shayaan’s favourite number
 - Local Ask UtiliX matching for all 21 apps; no API key or backend
 - App detail pages with descriptions, features, direct website links, optional repository links and one fixed Open action
 - Screenshot galleries removed from app details
 - Mandatory device-local accounts, instant account switching and separate per-account preferences/favourites/history
 - Manual JSON backup export and validated import
-- Ratings and reviews removed in MirOne 4.1.1.1
+- Ratings and reviews removed in MirOne 4.1.2
 - Explore has a One UI 9-inspired upper tab bar for News and Apps, keeping the two discovery areas separate
 - Four selectable Explore layouts: category sections with rectangular cards, continuous catalogue, category-based browsing and Play Store-style rows
 - Explore opens on News by default; the Apps tab contains search, filters, sorting and the complete catalogue. Home previews only the newest four apps and latest two news items
 - App launches default to a new browser tab, with an optional in-app workspace setting
 - 18 selectable themes, Simple Mode, accent colours, card icon size, spacing, roundness and interface density
 - Adjustable glass blur, reflections, particles, ambient effects, motion, text size and high contrast
-- One UI 9-inspired Settings with a large search field, spacious grouped cards and dedicated Explore layout controls
+- One UI 9-inspired Settings with dedicated category pages, Back navigation, instant settings search, and per-account automatic saving
 - Responsive One UI-inspired bottom navigation
 - Per-account local preferences, favourites and recent-app storage, including an optional remember-last-tab setting
 - PWA manifest and service worker
@@ -73,7 +76,7 @@ MirOne/
 
 - Keep MirOne's existing PWA `icon.png` at the project root.
 - Each app uses a static icon at `assets/<app>icon.png`.
-- Screenshot assets are not displayed by MirOne 4.1.1 app detail pages.
+- Screenshot assets are not displayed by MirOne 4.1.2 app detail pages.
 - Keep the `assets` folder beside `index.html`.
 - Missing app artwork displays a text fallback until the matching image is uploaded.
 
