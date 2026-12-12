@@ -135,6 +135,7 @@
     .suggestion-panel{padding:19px}.suggestion-panel h3{font-size:14px;margin:0 0 6px}.suggestion-panel>p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 15px}.prompt-chip{width:100%;text-align:left;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-top:8px;background:var(--panel-soft);cursor:pointer;font-size:11px;color:var(--text);transition:background .2s,border .2s}.prompt-chip:hover{background:var(--accent-soft);border-color:var(--line-strong)}
     .notice{border:1px solid color-mix(in srgb,var(--accent) 23%,var(--line));background:var(--accent-soft);padding:13px 15px;border-radius:15px;color:var(--muted);font-size:11px;line-height:1.6;margin-top:14px}.notice strong{color:var(--text)}
     
+    .settings-groups{display:grid;gap:24px;margin-top:20px}.settings-group{padding:18px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.16)}.settings-group>h3{margin:0 0 5px;font-size:16px;letter-spacing:-.3px}.settings-group>p{margin:0;color:var(--muted);font-size:11px}.settings-group .settings-category-grid{margin-top:14px}
     .settings-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
     .settings-category{display:flex;align-items:center;gap:14px;width:100%;min-width:0;padding:17px 18px;border:1px solid var(--line);border-radius:21px;background:var(--panel);backdrop-filter:blur(var(--blur));box-shadow:var(--shadow-sm);text-align:left;color:var(--text);cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
     .settings-category:hover{transform:translateY(-2px);border-color:var(--line-strong);background:var(--panel-strong)}
@@ -383,7 +384,8 @@
     @media(max-width:760px){.settings-layout{grid-template-columns:1fr}.explore-tools .sort-control{max-width:100%}.mega-hero{grid-template-columns:1fr;min-height:0;padding:26px 22px}.mega-hero h2{font-size:clamp(43px,13vw,66px);letter-spacing:-3px}.mega-hero-art{height:190px;order:-1}.orbit-a{width:180px}.orbit-b{width:140px}.mega-core{width:82px;height:82px;border-radius:27px;font-size:35px}.mega-spotlight{grid-template-columns:1fr}.spotlight-icon-wrap{width:110px;justify-self:start;grid-row:1}.mega-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mega-stats-grid{grid-template-columns:repeat(2,1fr)}.mega-section-heading{align-items:start}.settings-v4-top{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){.mega-orbit,.mega-core,.mega-spark{animation:none!important}}
 
-  </style>
+  @media(max-width:640px){.settings-group{padding:13px;border-radius:19px}.settings-group .settings-category-grid{grid-template-columns:1fr;gap:9px}.settings-category{padding:13px 14px}}
+</style>
 </head>
 <body data-theme="light" data-blur="balanced">
   <canvas id="particleCanvas" aria-hidden="true"></canvas>
@@ -472,15 +474,28 @@
         <p class="eyebrow">PERSONALISE YOUR ECOSYSTEM</p><h2 class="page-title" id="settingsTitle">Settings</h2><p class="page-subtitle">Your MirOne preferences, organised into focused settings pages.</p>
         <label class="search-field settings-search" style="margin:18px 0"><span class="search-icon">⌕</span><input id="settingsSearchV4" type="search" placeholder="Search settings instantly…" aria-label="Search settings"></label>
         <div id="settingsHomeView">
-          <div class="settings-category-grid">
-            <button class="settings-category" type="button" data-settings-open="account"><span class="settings-category-icon">♙</span><span><strong>Account & Profiles</strong><small>Local account and profile switching</small></span><span class="settings-chevron">›</span></button>
-            <button class="settings-category" type="button" data-settings-open="appearance"><span class="settings-category-icon">◐</span><span><strong>Appearance & Themes</strong><small>Themes, glass and visual style</small></span><span class="settings-chevron">›</span></button>
-            <button class="settings-category" type="button" data-settings-open="home"><span class="settings-category-icon">⌂</span><span><strong>Home Dashboard</strong><small>App cards and Explore layout</small></span><span class="settings-chevron">›</span></button>
-            <button class="settings-category" type="button" data-settings-open="animations"><span class="settings-category-icon">✧</span><span><strong>Animations</strong><small>Motion, particles and interactive effects</small></span><span class="settings-chevron">›</span></button>
-            <button class="settings-category" type="button" data-settings-open="apps"><span class="settings-category-icon">▦</span><span><strong>App Preferences</strong><small>Launch, accessibility and navigation</small></span><span class="settings-chevron">›</span></button>
-            <button class="settings-category" type="button" data-settings-open="privacy"><span class="settings-category-icon">◇</span><span><strong>Privacy & Security</strong><small>Privacy and app security preferences</small></span><span class="settings-chevron">›</span></button>
-            <button class="settings-category" type="button" data-settings-open="storage"><span class="settings-category-icon">▤</span><span><strong>Storage & Backup</strong><small>Storage, export and import backups</small></span><span class="settings-chevron">›</span></button>
-            <button class="settings-category" type="button" data-settings-open="about"><span class="settings-category-icon">ⓘ</span><span><strong>About & Support</strong><small>Version, changelog and help</small></span><span class="settings-chevron">›</span></button>
+          <div class="settings-groups">
+            <section class="settings-group"><h3>Personalisation</h3><p>Make MirOne feel like yours.</p><div class="settings-category-grid">
+              <button class="settings-category" type="button" data-settings-open="appearance"><span class="settings-category-icon">◐</span><span><strong>Appearance & Themes</strong><small>Themes, colours, glass and layout</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="home"><span class="settings-category-icon">⌂</span><span><strong>Home Dashboard</strong><small>Home cards, shortcuts and sections</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="animations"><span class="settings-category-icon">✧</span><span><strong>Animations & Effects</strong><small>Motion, particles and visual effects</small></span><span class="settings-chevron">›</span></button>
+            </div></section>
+            <section class="settings-group"><h3>Apps & Experience</h3><p>Control discovery, accessibility and app behaviour.</p><div class="settings-category-grid">
+              <button class="settings-category" type="button" data-settings-open="apps"><span class="settings-category-icon">▦</span><span><strong>App Preferences</strong><small>Launch and navigation behaviour</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="explore"><span class="settings-category-icon">⌕</span><span><strong>Explore Preferences</strong><small>News, catalogue and filters</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="notifications"><span class="settings-category-icon">♧</span><span><strong>Notifications</strong><small>Announcements and alerts</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="accessibility"><span class="settings-category-icon">◎</span><span><strong>Accessibility</strong><small>Readable and comfortable controls</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="performance"><span class="settings-category-icon">◉</span><span><strong>Performance</strong><small>Visual quality and efficiency</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="language"><span class="settings-category-icon">文</span><span><strong>Language & Region</strong><small>Language and date preferences</small></span><span class="settings-chevron">›</span></button>
+            </div></section>
+            <section class="settings-group"><h3>Account & Privacy</h3><p>Manage profiles and your locally stored information.</p><div class="settings-category-grid">
+              <button class="settings-category" type="button" data-settings-open="account"><span class="settings-category-icon">♙</span><span><strong>Account & Profiles</strong><small>Local accounts and profile switching</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="privacy"><span class="settings-category-icon">◇</span><span><strong>Privacy & Security</strong><small>Privacy and app security preferences</small></span><span class="settings-chevron">›</span></button>
+              <button class="settings-category" type="button" data-settings-open="storage"><span class="settings-category-icon">▤</span><span><strong>Storage & Backup</strong><small>Storage, export and import backups</small></span><span class="settings-chevron">›</span></button>
+            </div></section>
+            <section class="settings-group"><h3>Help & Information</h3><p>Find version details, updates and project information.</p><div class="settings-category-grid">
+              <button class="settings-category" type="button" data-settings-open="about"><span class="settings-category-icon">ⓘ</span><span><strong>About & Support</strong><small>Version, changelog and help</small></span><span class="settings-chevron">›</span></button>
+            </div></section>
           </div>
           <div class="settings-search-results" id="settingsSearchResults" hidden></div>
         </div>
@@ -1929,6 +1944,11 @@
       apps:{title:'App Preferences',description:'Choose app launching and navigation behaviour.',keywords:'app preferences launch accessibility navigation text size contrast haptic remember tab'},
       privacy:{title:'Privacy & Security',description:'Understand local data storage and app privacy boundaries.',keywords:'privacy security data local device account permissions browser'},
       storage:{title:'Storage & Backup',description:'Manage local data, exports and backup restoration.',keywords:'storage backup export import history reset preferences'},
+      explore:{title:'Explore Preferences',description:'Customise the News and Apps discovery experience.',keywords:'explore news apps catalogue filters sorting favourites layout tab remember'},
+      notifications:{title:'Notifications',description:'Choose which MirOne announcements and alerts are shown.',keywords:'notifications alerts news announcements updates sound quiet'},
+      accessibility:{title:'Accessibility',description:'Make text, contrast, motion and navigation easier to use.',keywords:'accessibility text contrast motion keyboard focus screen reader'},
+      performance:{title:'Performance',description:'Balance visual effects and interface responsiveness.',keywords:'performance lightweight balanced enhanced efficiency effects'},
+      language:{title:'Language & Region',description:'Choose language, date and time display preferences.',keywords:'language region date time clock format locale'},
       about:{title:'About & Support',description:'Version information, project updates and help.',keywords:'about support version changelog help github'}
     };
     const settingsDetailContent=$('settingsDetailContent');
@@ -1948,7 +1968,7 @@
       'Appearance themes':'appearance','Glass interface':'appearance',
       'App card layout':'home','Explore layout':'home','Card customisation':'home',
       'Infinite background particles':'animations','Ambient atmosphere':'animations','Interactive effects':'animations',
-      'App launch behaviour':'apps','Accessibility and navigation':'apps',
+      'App launch behaviour':'apps','Accessibility and navigation':'accessibility',
       'Data and preferences':'storage'
     };
     settingsLayout.querySelectorAll('.settings-card').forEach(card=>{
@@ -1960,6 +1980,81 @@
       '<section class="glass-card settings-card settings-info-card"><h3>Privacy overview</h3><p class="settings-desc">MirOne keeps its local profile, favourites, browsing history and appearance preferences in this browser on this device. MirOne does not provide a central account server or sync these profiles to other devices.</p><div class="setting-row"><div class="setting-info"><strong>Local account storage</strong><span>Each profile has its own preferences, favourites and recent-app history on this device.</span></div><span class="settings-status">On device</span></div><div class="setting-row"><div class="setting-info"><strong>App permissions</strong><span>MirOne launches other websites but does not control their permissions or privacy practices. Review permissions and data handling inside each destination app.</span></div></div><div class="setting-row"><div class="setting-info"><strong>Browser controls</strong><span>You can clear MirOne site data through your browser settings. This also removes local profiles and saved preferences unless you export a backup first.</span></div></div></section>';
     settingsPanels.about.querySelector('.settings-panel-content').innerHTML=
       '<section class="glass-card settings-card settings-info-card"><h3>MirOne 4.1.2</h3><p class="settings-desc">One connected ecosystem. Discover apps, explore news and customise your experience.</p><div class="setting-row"><div class="setting-info"><strong>Current version</strong><span>4.1.2 · Settings pages update</span></div><span class="settings-status">Current</span></div><div class="settings-support-links"><a href="https://github.com/supermanmubashir-png/MirOne/commits/main" target="_blank" rel="noopener noreferrer">Changelog & updates ↗</a><a href="https://github.com/supermanmubashir-png/MirOne" target="_blank" rel="noopener noreferrer">MirOne project on GitHub ↗</a><a href="https://github.com/supermanmubashir-png/MirOne/blob/main/readme.md" target="_blank" rel="noopener noreferrer">Help & project guide ↗</a></div></section>';
+    // Extra settings pages: each control writes to the active local account's preference snapshot.
+    const EXTRA_SETTINGS={
+      explore:{groups:[
+        ['Discovery defaults',[
+          ['exploreDefaultTab','Default Explore tab','news','select',[['news','News'],['apps','Apps']]],
+          ['exploreRememberFilters','Remember catalogue filters',true,'toggle'],
+          ['exploreShowNewsDates','Show news publication dates',true,'toggle'],
+          ['exploreShowAppCategories','Show app category labels',true,'toggle'],
+          ['exploreShowFavouritesFirst','Show favourites first',false,'toggle'],
+          ['exploreCompactNews','Compact news cards',false,'toggle']
+        ]]
+      ]},
+      notifications:{groups:[
+        ['Announcements',[
+          ['notifyNews','News announcements',true,'toggle'],
+          ['notifyNewApps','New app announcements',true,'toggle'],
+          ['notifyChangelog','Version and changelog updates',true,'toggle'],
+          ['notifyReminders','Helpful in-app reminders',false,'toggle'],
+          ['notifySound','Notification sound',false,'toggle'],
+          ['notifyQuietMode','Quiet mode',false,'toggle']
+        ]]
+      ]},
+      accessibility:{groups:[
+        ['Reading and navigation',[
+          ['accessLargeText','Larger interface text',false,'toggle'],
+          ['accessHighContrast','Prefer high contrast',false,'toggle'],
+          ['accessReduceTransparency','Reduce transparency',false,'toggle'],
+          ['accessReduceMotion','Reduce motion',false,'toggle'],
+          ['accessKeyboardFocus','Enhanced keyboard focus',true,'toggle'],
+          ['accessClearLabels','Show extra control descriptions',false,'toggle']
+        ]]
+      ]},
+      performance:{groups:[
+        ['Visual performance',[
+          ['performanceMode','Performance profile','balanced','select',[['lightweight','Lightweight'],['balanced','Balanced'],['enhanced','Enhanced visuals']]],
+          ['performancePauseBackground','Pause background effects when hidden',true,'toggle'],
+          ['performanceLimitParticles','Limit particle effects on mobile',false,'toggle'],
+          ['performanceSimplifyCards','Use simplified app cards',false,'toggle'],
+          ['performanceLazyArtwork','Load app artwork as needed',true,'toggle'],
+          ['performanceSaveData','Prefer reduced data usage',false,'toggle']
+        ]]
+      ]},
+      language:{groups:[
+        ['Regional display',[
+          ['languageChoice','Interface language','en','select',[['en','English']]],
+          ['regionDateFormat','Date format','local','select',[['local','Device default'],['dmy','DD/MM/YYYY'],['mdy','MM/DD/YYYY'],['ymd','YYYY/MM/DD']]],
+          ['regionClockFormat','Clock format','12h','select',[['12h','12-hour'],['24h','24-hour']]],
+          ['regionWeekStart','Week starts on','sunday','select',[['sunday','Sunday'],['monday','Monday']]],
+          ['regionNumberFormat','Number formatting','local','select',[['local','Device default'],['western','1,234.56'],['indian','1,23,456.78']]],
+          ['regionAutoLocale','Follow device region',true,'toggle']
+        ]]
+      ]}
+    };
+    function buildExtraSettings(){
+      Object.entries(EXTRA_SETTINGS).forEach(([key,meta])=>{
+        const host=settingsPanels[key]?.querySelector('.settings-panel-content');if(!host)return;
+        meta.groups.forEach(([group,items])=>{
+          const card=document.createElement('section');card.className='glass-card settings-card settings-info-card';
+          const rows=items.map(([pref,label,value,type,options])=>{
+            if(!(pref in prefs))prefs[pref]=value;
+            const control=type==='toggle'
+              ? '<label class="switch"><input type="checkbox" data-extra-pref="'+pref+'" '+(prefs[pref]?'checked':'')+'><span class="switch-track"></span></label>'
+              : '<select data-extra-pref="'+pref+'" aria-label="'+esc(label)+'">'+options.map(([v,t])=>'<option value="'+v+'" '+(String(prefs[pref])===v?'selected':'')+'>'+t+'</option>').join('')+'</select>';
+            return '<div class="setting-row"><div class="setting-info"><strong>'+esc(label)+'</strong><span>Saved automatically for this local account.</span></div>'+control+'</div>';
+          }).join('');
+          card.innerHTML='<h3>'+esc(group)+'</h3><p class="settings-desc">Changes are saved automatically to the active profile.</p>'+rows;host.appendChild(card);
+        });
+      });
+      document.querySelectorAll('[data-extra-pref]').forEach(control=>control.addEventListener('change',e=>{
+        const el=e.currentTarget,key=el.dataset.extraPref,value=el.type==='checkbox'?el.checked:el.value;
+        savePref(key,value);showToast('Setting saved');
+      }));
+      persist();
+    }
+    buildExtraSettings();
     let settingsHistory=[];
     let activeSettingsCategory=null;
     function openSettingsCategory(key,push=true,focusTarget=null){
