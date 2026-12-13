@@ -4,17 +4,19 @@
 
 MirOne brings your apps, useful tools, favourites, activity and updates together in one clean dashboard.
 
-## What's new in 4.2.1
+## What's new in 4.2.2
 
-- A complete Home dashboard with every available widget shown by default.
-- Personal Dashboard with clock, date and a custom welcome message.
-- App Launcher with shortcuts to the app catalogue.
-- Recently opened apps, favourites and app activity.
+- A large, redesigned Home hero panel with the MirOne app icon, live date and time, and quick app search.
+- Every Home widget is included by default.
+- Remove individual widgets from Home with the × control on each widget.
+- Restore all removed widgets at any time from Settings → Home & Widgets or the empty Home state.
+- Widgets stay in a fixed dashboard layout: they cannot be resized or rearranged.
+- Home dashboard settings for columns, spacing, greeting and personal note.
+- App Launcher, recently opened apps, favourites and app activity.
 - Discovery highlights, featured apps and news ticker.
 - Random App, Random Game and Surprise Me.
 - App statistics, collections and milestone progress.
 - Quick Search, calendar, digital clock and custom notes.
-- Home dashboard settings for columns, spacing, greeting and notes.
 - Refreshed navigation and direct links to app profiles.
 - Local profiles with separate preferences, favourites and activity.
 - Backup export and restore for saved MirOne information.
@@ -25,7 +27,9 @@ MirOne brings together 23 apps across productivity, learning, utilities, creativ
 
 ## Your Home dashboard
 
-All available widgets appear on Home automatically. Use **Settings → Home & Widgets** to adjust the dashboard's column count, spacing, greeting and personal note. Your preferences are saved with your local profile.
+All available widgets appear on Home automatically the first time you use this version. Remove widgets you do not need with the × control on a widget. Removed widgets remain hidden for your local profile until you restore them using **Settings → Home & Widgets → Restore all widgets**. The layout is fixed; widgets cannot be resized or moved.
+
+Use **Settings → Home & Widgets** to adjust the dashboard's column count, spacing, greeting and personal note. Your preferences are saved with your local profile.
 
 ## Profiles and privacy
 
