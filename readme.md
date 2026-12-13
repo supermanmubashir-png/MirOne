@@ -1,15 +1,20 @@
 # MirOne
 
-**One connected ecosystem. Discover, organise and enjoy your apps.**
+**One Connected Ecosystem. Discover, organise and enjoy your apps.**
 
 MirOne brings your apps, useful tools, favourites, activity and updates together in one clean dashboard.
 
-## What's new in 4.2.2
+## What's new in 4.2.3
+
+- Added an **Add Widgets** picker containing MirOne-built widgets only. Add previously removed widgets without resizing or rearranging the Home layout.
+- Expanded Settings into Personalisation, Apps & Experience, Account & Privacy, and Help & Information categories.
+- Added at least five functional controls or actions to every settings category while preserving existing settings and profile preferences.
+- Enhanced button styling with consistent rounded shapes, hover, pressed, focus and disabled states, plus mobile-friendly sizing.
 
 - A large, redesigned Home hero panel with the MirOne app icon, live date and time, and quick app search.
 - Every Home widget is included by default.
 - Remove individual widgets from Home with the × control on each widget.
-- Restore all removed widgets at any time from Settings → Home & Widgets or the empty Home state.
+- Restore all removed widgets at any time from Settings → Home Dashboard or the empty Home state.
 - Widgets stay in a fixed dashboard layout: they cannot be resized or rearranged.
 - A fixed, responsive widget layout with no resizing or rearranging.
 - Home settings for the welcome message and personal note.
