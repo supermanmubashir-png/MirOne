@@ -1,20 +1,26 @@
 # MirOne
 
+**MirOne 4.2.1 — The Ultimate Customisation Update**
+
+Home Experience 2.0 turns Home into a per-account, multi-page workspace with an app launcher, personal dashboard, activity, discovery, favourites, random app/game, Surprise Me, statistics, collections, quick search, news ticker, calendar, clock, greeting, theme switcher, quick actions, app count, milestone counter, custom text, featured app and random collection widgets. The Home Studio provides widget management, presets, page management, layout columns and spacing, app hiding, collection management, widget-level width/radius/font controls, and account-local saving. Every app profile also has a direct MirOne deep link in the `?AppName` format, such as `?MirOS`.
+
+The Home experience uses the existing root `icon.png`; no replacement icon is included. The 23-app catalogue and existing local-account model are retained.
+
 **One Ecosystem. Endless Possibilities.**
 
 MirOne is the central discovery and launch hub for the MirOne ecosystem. Explore app profiles, descriptions, features, links and announcements, use Ask UtiliX to find the right app, and launch experiences from one place.
 
 ## Catalogue
 
-MirOne 4.1.4 includes 23 apps: NumberLab, DocHub, 67 (Shayaan’s favourite number), Minecraft Website, MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight, Clock, Real Life Simulator, Troll Devil and Calculator.
+MirOne 4.2.1 includes 23 apps: NumberLab, DocHub, 67 (Shayaan’s favourite number), Minecraft Website, MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight, Clock, Real Life Simulator, Troll Devil and Calculator.
 
 The newest apps open at their live GitHub Pages destinations. App details provide a single launch action. Apps open in a new browser tab by default; the in-app workspace remains an optional setting.
 
 ## Features
 
-- MirOne 4.1.4 catalogue expansion: DocHub is app 22 and NumberLab is app 23, with individual app profiles and dedicated news announcements.
+- MirOne 4.2.1 catalogue expansion: DocHub is app 22 and NumberLab is app 23, with individual app profiles and dedicated news announcements.
 - About → Milestones: a filterable timeline records MirCodeStudio's journey up to 11 apps and MirOne's growth from 11 to 23 apps, including dates, versions, app icons and short descriptions.
-- MirOne 4.1.4 Home upgrade remains included: dual-entry visual Home Editor (Home button and Settings), drag-and-drop section ordering, visibility controls, presets, undo/reset, quick appearance controls and per-account layout persistence.
+- MirOne 4.2.1 Home upgrade remains included: dual-entry visual Home Editor (Home button and Settings), drag-and-drop section ordering, visibility controls, presets, undo/reset, quick appearance controls and per-account layout persistence.
 - Explore opens on Apps by default, with News second; newest-first is the default across Home and the complete app catalogue.
 - 126 additional searchable, automatically saved preferences across 12 settings groups.
 - 13 December 2026 release announcement describing the 4.1.3 upgrade.
