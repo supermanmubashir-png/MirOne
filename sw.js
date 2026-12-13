@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mirone-shell-v4.2.1-complete-home-dashboard';
+const CACHE_NAME = 'mirone-shell-v4.2.2-removable-widgets-hero';
 const CORE_FILES = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
