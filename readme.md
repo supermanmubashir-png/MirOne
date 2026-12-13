@@ -11,7 +11,8 @@ MirOne brings your apps, useful tools, favourites, activity and updates together
 - Remove individual widgets from Home with the × control on each widget.
 - Restore all removed widgets at any time from Settings → Home & Widgets or the empty Home state.
 - Widgets stay in a fixed dashboard layout: they cannot be resized or rearranged.
-- Home dashboard settings for columns, spacing, greeting and personal note.
+- A fixed, responsive widget layout with no resizing or rearranging.
+- Home settings for the welcome message and personal note.
 - App Launcher, recently opened apps, favourites and app activity.
 - Discovery highlights, featured apps and news ticker.
 - Random App, Random Game and Surprise Me.
@@ -27,7 +28,7 @@ MirOne brings together 23 apps across productivity, learning, utilities, creativ
 
 ## Your Home dashboard
 
-All available widgets appear on Home automatically the first time you use this version. Remove widgets you do not need with the × control on a widget. Removed widgets remain hidden for your local profile until you restore them using **Settings → Home & Widgets → Restore all widgets**. The layout is fixed; widgets cannot be resized or moved.
+All available widgets appear on Home automatically the first time you use this version. Remove widgets you do not need with the × control on a widget. Removed widgets remain hidden for your local profile until you restore them using **Settings → Home & Widgets → Restore all widgets**. The layout is fixed; widgets cannot be resized or moved. The grid adapts automatically to the screen size.
 
 Use **Settings → Home & Widgets** to adjust the dashboard's column count, spacing, greeting and personal note. Your preferences are saved with your local profile.
 
