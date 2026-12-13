@@ -6,13 +6,15 @@ MirOne is the central discovery and launch hub for the MirOne ecosystem. Explore
 
 ## Catalogue
 
-MirOne includes 21 apps: 67 (Shayaan’s favourite number), Minecraft Website,  MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight, Clock, Real Life Simulator, Troll Devil and Calculator.
+MirOne 4.1.4 includes 23 apps: NumberLab, DocHub, 67 (Shayaan’s favourite number), Minecraft Website, MirOS, SyncBee, UtiliX, AyahAI, Quran Reader+, Quran Hub, Noor Al Quran, Smart Notes, Windows 12, Speedometer, Speedometer+, Filics, Camera, Compass, Flashlight, Clock, Real Life Simulator, Troll Devil and Calculator.
 
 The newest apps open at their live GitHub Pages destinations. App details provide a single launch action. Apps open in a new browser tab by default; the in-app workspace remains an optional setting.
 
 ## Features
 
-- MirOne 4.1.3 massive upgrade: dual-entry visual Home Editor (Home button and Settings), drag-and-drop section ordering, visibility controls, presets, undo/reset, quick appearance controls and per-account layout persistence.
+- MirOne 4.1.4 catalogue expansion: DocHub is app 22 and NumberLab is app 23, with individual app profiles and dedicated news announcements.
+- About → Milestones: a filterable timeline records MirCodeStudio's journey up to 11 apps and MirOne's growth from 11 to 23 apps, including dates, versions, app icons and short descriptions.
+- MirOne 4.1.4 Home upgrade remains included: dual-entry visual Home Editor (Home button and Settings), drag-and-drop section ordering, visibility controls, presets, undo/reset, quick appearance controls and per-account layout persistence.
 - Explore opens on Apps by default, with News second; newest-first is the default across Home and the complete app catalogue.
 - 126 additional searchable, automatically saved preferences across 12 settings groups.
 - 13 December 2026 release announcement describing the 4.1.3 upgrade.
@@ -25,11 +27,11 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 - Day-wise news archive: separate daily announcements, including the restored 6 and 7 November 2026 entries and the December additions
 
 - Home, Explore, Settings and About; the UtiliX-powered app finder is embedded in Home
-- Search, category filters, favourites, a persistent 21-app launch history and per-app launch counts
+- Search, category filters, favourites, a persistent 23-app launch history and per-app launch counts
 - Confirmed Created sorting (newest first by default; oldest first remains available), name sorting, recently opened and most-opened sorting
 - MirOne 4.1.3 Mega Home with immersive hero, rotating spotlight, quick launch, recently opened apps, previews of the four newest apps and two latest news items, statistics and embedded app finder
-- 67 app profile and announcement: Shayaan’s favourite number
-- Local Ask UtiliX matching for all 21 apps; no API key or backend
+- DocHub (#22), NumberLab (#23), and 67 app profiles and announcements: Shayaan’s favourite number
+- Local Ask UtiliX matching for all 23 apps; no API key or backend
 - App detail pages with descriptions, features, direct website links, optional repository links and one fixed Open action
 - Screenshot galleries removed from app details
 - Mandatory device-local accounts, instant account switching and separate per-account preferences/favourites/history
@@ -88,3 +90,12 @@ MirOne/
 ## Privacy
 
 Favourites, recent apps and appearance preferences are stored locally in the browser. Ask UtiliX performs local catalogue matching only. Each destination app remains an independent website with its own permissions and privacy practices.
+
+
+## Project history
+
+- MirCodeStudio's recorded app-count history ends at **11 apps**. Its 11-app milestone and later MirOS launch announcement are preserved in the About → Milestones timeline.
+- MirOne succeeds MirCodeStudio and continues the catalogue from 11 apps to 23.
+- DocHub: https://supermanmubashir-png.github.io/DocHub/
+- NumberLab: https://supermanmubashir-png.github.io/NumberLab
+
