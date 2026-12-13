@@ -33,9 +33,9 @@ MirOne brings together 23 apps across productivity, learning, utilities, creativ
 
 ## Your Home dashboard
 
-All available widgets appear on Home automatically the first time you use this version. Remove widgets you do not need with the × control on a widget. Removed widgets remain hidden for your local profile until you restore them using **Settings → Home & Widgets → Restore all widgets**. The layout is fixed; widgets cannot be resized or moved. The grid adapts automatically to the screen size.
+All available widgets appear on Home automatically the first time you use this version. Remove widgets you do not need with the × control on a widget. Removed widgets remain hidden for your local profile until you add them again using **Home → Add Widgets**, or restore all defaults from **Settings → Home Dashboard**. The layout is fixed; widgets cannot be resized or moved. The grid adapts automatically to the screen size.
 
-Use **Settings → Home & Widgets** to adjust the dashboard's column count, spacing, greeting and personal note. Your preferences are saved with your local profile.
+Use **Settings → Home Dashboard** to adjust the greeting, personal note and widget visibility. The **Add Widgets** picker contains MirOne-built widgets only. Widget size and position remain fixed. Your preferences are saved with your local profile.
 
 ## Profiles and privacy
 
