@@ -2,7 +2,7 @@
 
 **MirOne 4.2.1 — The Ultimate Customisation Update**
 
-Home Experience 2.0 turns Home into a per-account, multi-page workspace with an app launcher, personal dashboard, activity, discovery, favourites, random app/game, Surprise Me, statistics, collections, quick search, news ticker, calendar, clock, greeting, theme switcher, quick actions, app count, milestone counter, custom text, featured app and random collection widgets. The Home Studio provides widget management, presets, page management, layout columns and spacing, app hiding, collection management, widget-level width/radius/font controls, and account-local saving. Every app profile also has a direct MirOne deep link in the `?AppName` format, such as `?MirOS`.
+Home Experience 2.0 turns Home into a per-account, multi-page workspace with an app launcher, personal dashboard, activity, discovery, favourites, random app/game, Surprise Me, statistics, collections, quick search, news ticker, calendar, clock, greeting, theme switcher, quick actions, app count, milestone counter, custom text, featured app and random collection widgets. The Home Studio provides widget management, presets, page management, layout columns and spacing, app hiding, collection management, widget-level width, height, radius and font controls, drag-to-add and edge-bar resizing, and account-local saving. Every app profile also has a direct MirOne deep link in the `?AppName` format, such as `?MirOS`.
 
 The Home experience uses the existing root `icon.png`; no replacement icon is included. The 23-app catalogue and existing local-account model are retained.
 
@@ -22,10 +22,10 @@ The newest apps open at their live GitHub Pages destinations. App details provid
 - About → Milestones: a filterable timeline records MirCodeStudio's journey up to 11 apps and MirOne's growth from 11 to 23 apps, including dates, versions, app icons and short descriptions.
 - MirOne 4.2.1 Home upgrade remains included: dual-entry visual Home Editor (Home button and Settings), drag-and-drop section ordering, visibility controls, presets, undo/reset, quick appearance controls and per-account layout persistence.
 - Explore opens on Apps by default, with News second; newest-first is the default across Home and the complete app catalogue.
-- 126 additional searchable, automatically saved preferences across 12 settings groups.
+- Only functional settings are presented; placeholder-only controls have been removed.
 - 13 December 2026 release announcement describing the 4.1.3 upgrade.
 
-- MirOne 4.1.3 Settings organised into Personalisation, Apps & Experience, Account & Privacy, and Help & Information groups, with 13 dedicated category pages, 30 additional preferences, instant search, Back navigation and automatic per-account saving
+- Settings expose functional controls for existing appearance, Home, app launch, Explore, account and backup features. Placeholder-only switches have been removed.
 - Expanded Explore, Notifications, Accessibility, Performance and Language & Region settings, alongside Privacy & Security, Storage & Backup, and About & Support pages
 
 - Smooth tab transitions and coordinated interface animations, with reduced-motion support
