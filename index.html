@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f7fb">
-  <meta name="description" content="MirOne 4.1.3 — a connected ecosystem with dedicated, searchable settings pages.">
-  <title>MirOne 4.1.3 — Your connected ecosystem</title>
+  <meta name="description" content="MirOne 4.1.4 — a 23-app ecosystem with a complete project milestones timeline.">
+  <title>MirOne 4.1.4 — Your connected ecosystem</title>
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.json">
@@ -386,6 +386,22 @@
     @media(prefers-reduced-motion:reduce){.mega-orbit,.mega-core,.mega-spark{animation:none!important}}
 
   @media(max-width:640px){.settings-group{padding:13px;border-radius:19px}.settings-group .settings-category-grid{grid-template-columns:1fr;gap:9px}.settings-category{padding:13px 14px}}
+
+    [hidden]{display:none!important}
+    .milestones-launch{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0;padding:22px;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));background:linear-gradient(120deg,var(--panel-strong),var(--panel))}
+    .milestones-launch h3{font-size:21px;letter-spacing:-.5px;margin:4px 0 6px}.milestones-launch p:not(.eyebrow){font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+    .milestone-page{padding:8px 0 24px}.milestone-toolbar{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px}.milestone-toolbar-label{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--muted)}
+    .milestone-hero{padding:clamp(20px,4vw,32px);margin-bottom:18px;background:linear-gradient(120deg,var(--panel-strong),color-mix(in srgb,var(--accent) 10%,var(--panel)))}
+    .milestone-hero h2{font-size:clamp(28px,5vw,42px);letter-spacing:-1.5px;margin:6px 0 8px}.milestone-hero>p:not(.eyebrow){font-size:13px;line-height:1.7;color:var(--muted);max-width:740px}
+    .milestone-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.milestone-summary-grid>div{padding:13px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 84%,transparent);display:flex;flex-direction:column;gap:3px}.milestone-summary-grid strong{font-size:21px}.milestone-summary-grid span{font-size:10px;color:var(--muted)}
+    .milestone-filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.milestone-filter{border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--panel);color:var(--text);font:inherit;font-size:11px;font-weight:800;cursor:pointer}.milestone-filter.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .milestone-list{position:relative;display:grid;gap:13px}.milestone-list:before{content:"";position:absolute;left:13px;top:18px;bottom:18px;width:2px;background:color-mix(in srgb,var(--accent) 35%,var(--line))}
+    .milestone-item{position:relative;padding-left:36px;min-width:0}.milestone-node{position:absolute;z-index:1;left:5px;top:22px;width:18px;height:18px;border-radius:50%;border:4px solid var(--panel);background:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,var(--line))}
+    .milestone-card{padding:17px 18px;min-width:0}.milestone-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:10px}.milestone-count{font-size:10px;font-weight:900;padding:6px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--accent)}.milestone-project{font-size:10px;font-weight:800;padding:6px 9px;border-radius:999px;background:var(--panel-strong);color:var(--muted)}.milestone-date{font-size:10px;color:var(--muted);margin-left:auto}
+    .milestone-card h3{font-size:17px;letter-spacing:-.35px;margin:0 0 6px}.milestone-card>p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+    .milestone-apps{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.milestone-app-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:11px;background:var(--panel-strong);border:1px solid var(--line);font-size:10px;font-weight:750}.milestone-app-pill span{font-size:14px}
+    .milestone-version{margin-top:11px;font-size:10px;color:var(--muted);font-weight:750}.milestone-empty{padding:20px;color:var(--muted);text-align:center}
+    @media(max-width:600px){.milestones-launch{align-items:flex-start;flex-direction:column}.milestones-launch .primary-button{width:100%}.milestone-date{width:100%;margin-left:0}.milestone-summary-grid{gap:7px}.milestone-summary-grid>div{padding:10px}.milestone-summary-grid strong{font-size:18px}.milestone-item{padding-left:30px}.milestone-list:before{left:10px}.milestone-node{left:2px}}
 </style>
 </head>
 <body data-theme="light" data-blur="balanced">
@@ -400,7 +416,7 @@
         <span><h1>MirOne</h1><p>One connected ecosystem</p></span>
       </a>
       <div class="top-actions">
-        <div class="status-pill"><span class="status-dot"></span> 21-app milestone</div>
+        <div class="status-pill"><span class="status-dot"></span> 23-app milestone</div>
         <button class="icon-button" id="headerSearch" aria-label="Search apps" title="Search apps">⌕</button>
       </div>
     </header>
@@ -409,7 +425,7 @@
       <section class="page active" id="page-home" aria-labelledby="homeTitle">
   <section class="mega-hero glass-card">
     <div class="mega-hero-glow"></div><div class="mega-hero-copy">
-      <p class="eyebrow">MIRONE 4.1 · ONE CONNECTED ECOSYSTEM</p>
+      <p class="eyebrow">MIRONE 4.1.4 · ONE CONNECTED ECOSYSTEM</p>
       <p class="mega-greeting" id="megaGreeting">Welcome back</p>
       <h2 id="homeTitle">Your world.<br><span>All in one place.</span></h2>
       <p class="hero-copy">Discover your apps, pick up where you left off and explore everything happening across MirOne.</p>
@@ -435,7 +451,7 @@
   <div class="app-grid" id="homeApps"></div>
 
   <section class="mega-stats-grid" aria-label="Your ecosystem statistics">
-    <div class="glass-card mega-stat"><span>▦</span><strong id="appCount">21</strong><small>Apps in MirOne</small></div>
+    <div class="glass-card mega-stat"><span>▦</span><strong id="appCount">23</strong><small>Apps in MirOne</small></div>
     <div class="glass-card mega-stat"><span>♡</span><strong id="favoriteCount">0</strong><small>Your favourites</small></div>
     <div class="glass-card mega-stat"><span>↗</span><strong id="recentCount">0</strong><small>Recently opened</small></div>
     <div class="glass-card mega-stat"><span>✦</span><strong>4.0</strong><small>Major ecosystem release</small></div>
@@ -566,11 +582,15 @@
 
       <section class="page" id="page-about" aria-labelledby="aboutTitle">
         <p class="eyebrow">One family of independent products</p><h2 class="page-title" id="aboutTitle">About MirOne</h2><p class="page-subtitle">A unified home for the apps and experiences in the MirOne ecosystem.</p>
-        <div class="glass-card about-hero"><div class="about-logo"><img src="icon.png" alt="MirOne icon" onerror="this.style.display='none'"></div><div><h2>MirOne</h2><p>Discover your tools. Find the right fit. Open the experience you need — all from one connected hub.</p><span class="version-tag">MirOne 4.1.0 · Explore & Settings update</span></div></div>
-        <div class="about-grid">
+        <div class="glass-card about-hero" id="aboutHero"><div class="about-logo"><img src="icon.png" alt="MirOne icon" onerror="this.style.display='none'"></div><div><h2>MirOne</h2><p>Discover your tools. Find the right fit. Open the experience you need — all from one connected hub.</p><span class="version-tag">MirOne 4.1.4 · Catalogue & Milestones update</span></div></div>
+        <section class="glass-card milestones-launch" id="milestonesLaunch">
+          <div><p class="eyebrow">THE STORY SO FAR</p><h3>Our Journey</h3><p>Explore the history of MirCodeStudio and every app-count milestone in MirOne.</p></div>
+          <button class="primary-button" type="button" id="openMilestones">View Milestones ↗</button>
+        </section>
+        <div class="about-grid" id="aboutContent">
           <section class="glass-card about-card"><h3>What is MirOne?</h3><p>MirOne is the central discovery and launch hub for the MirOne ecosystem. It brings independent apps into one organised place so people can understand what each product does, compare options and open the experience that fits their task.</p></section>
           <section class="glass-card about-card"><h3>Why MirOne exists</h3><p>The goal is to make a growing collection of useful web apps feel connected without forcing them into one giant application. Each product keeps its own purpose and identity, while MirOne provides a consistent place to find it.</p></section>
-          <section class="glass-card about-card"><h3>The ecosystem catalogue</h3><p>MirOne currently lists 19 experiences, including two browser games, a calculator, file management, camera, compass, flashlight and clock utilities alongside its original apps. The catalogue is grouped by purpose so related tools are easier to discover.</p></section>
+          <section class="glass-card about-card"><h3>The ecosystem catalogue</h3><p>MirOne currently lists 23 apps, including DocHub for document management, NumberLab for scientific calculations and number tools, browser games, Quran experiences, productivity apps and everyday utilities. The catalogue is grouped by purpose so related tools are easier to discover.</p></section>
           <section class="glass-card about-card"><h3>How Explore works</h3><p>Search by app name, category, feature or the task you want to complete. Open an app's detail page to read its overview, see key features, read descriptions and features and find its official destination link.</p></section>
           <section class="glass-card about-card"><h3>Ask UtiliX · App Finder</h3><p>Ask UtiliX has one focused job: recommend the best fit from the MirOne app catalogue based on what you want to do. It uses local keyword and intent matching, can suggest alternatives, and explains when the catalogue does not contain a suitable app. It is not a general-purpose chatbot and does not call an external AI service.</p></section>
           <section class="glass-card about-card"><h3>Personalisation</h3><p>Choose from 18 complete colour themes, switch between square and rectangle app layouts, adjust glass intensity and control background effects. Simple Mode reduces visual movement and decoration while keeping your selected theme and the main app features.</p></section>
@@ -581,6 +601,25 @@
           <section class="glass-card about-card"><h3>Independent products, one destination</h3><p>Apps in the catalogue are separate experiences rather than copies of one another. MirOne helps users discover them, but does not claim that every app has the same features, permissions or data policies.</p></section>
           <section class="glass-card about-card"><h3>Created by</h3><p>MirOne is an independent project by Mubashir. It is built around a simple idea: make useful tools easier to discover, understand and access, with no paywall in the MirOne hub.</p></section>
         </div>
+        <section class="milestone-page" id="milestonesPage" hidden aria-labelledby="milestonesTitle">
+          <div class="milestone-toolbar"><button class="soft-button" type="button" id="backFromMilestones">← About</button><span class="milestone-toolbar-label">MIRONE HISTORY</span></div>
+          <div class="milestone-hero glass-card">
+            <p class="eyebrow">OUR JOURNEY</p>
+            <h2 id="milestonesTitle">From 3 apps to 23.</h2>
+            <p>MirCodeStudio's recorded journey ends at 11 apps. MirOne carries the ecosystem forward, from its 11-app launch to today's 23-app catalogue.</p>
+            <div class="milestone-summary-grid">
+              <div><strong>11</strong><span>MirCodeStudio apps</span></div>
+              <div><strong>23</strong><span>MirOne apps today</span></div>
+              <div><strong>4.1.4</strong><span>Current release</span></div>
+            </div>
+          </div>
+          <div class="milestone-filter-row" role="group" aria-label="Filter milestones">
+            <button class="milestone-filter active" type="button" data-milestone-filter="all">All history</button>
+            <button class="milestone-filter" type="button" data-milestone-filter="MirCodeStudio">MirCodeStudio</button>
+            <button class="milestone-filter" type="button" data-milestone-filter="MirOne">MirOne</button>
+          </div>
+          <div class="milestone-list" id="milestonesList" aria-live="polite"></div>
+        </section>
       </section>
     </main>
   </div>
@@ -1321,6 +1360,33 @@
   ],
   "purpose": "Best suited to enjoying the 67 reveal experience — Shayaan's favourite number."
 }
+,
+  {
+    "id": "dochub",
+    "name": "DocHub",
+    "url": "https://supermanmubashir-png.github.io/DocHub/",
+    "repo": "https://github.com/supermanmubashir-png/DocHub",
+    "icon": "📚",
+    "description": "An offline-first document workspace for organising files, editing supported Office documents and optionally protecting selected files in an encrypted Vault.",
+    "category": "productivity",
+    "categories": ["productivity"],
+    "tags": ["document hub", "document manager", "file library", "Word documents", "spreadsheets", "presentations", "PDF reader", "encrypted vault", "secure document storage", "offline documents"],
+    "keywords": ["dochub", "doc hub", "documents", "document manager", "manage documents", "organise documents", "organize documents", "document library", "file library", "Word", "DOC", "DOCX", "Excel", "XLSX", "PowerPoint", "PPTX", "PDF", "edit documents", "document editor", "secure vault", "encrypted vault", "protect files", "private documents"],
+    "purpose": "Best suited to organising documents, working with supported Office and text files, and optionally protecting selected files in an encrypted Vault."
+  },
+  {
+    "id": "numberlab",
+    "name": "NumberLab",
+    "url": "https://supermanmubashir-png.github.io/NumberLab",
+    "repo": "https://github.com/supermanmubashir-png/NumberLab",
+    "icon": "🔢",
+    "description": "A scientific calculator and 40+ number tools for calculations, number properties, conversions and exploration.",
+    "category": "utility",
+    "categories": ["utility"],
+    "tags": ["NumberLab", "number toolkit", "scientific calculator", "number tools", "prime numbers", "factorisation", "number conversion", "random number generator", "mathematics", "calculation"],
+    "keywords": ["numberlab", "number lab", "number tools", "number toolkit", "scientific calculator", "calculator", "math", "mathematics", "trigonometry", "logarithms", "factorial", "prime number", "prime numbers", "composite numbers", "factors", "prime factorization", "prime factorisation", "GCD", "LCM", "Fibonacci", "binary", "octal", "decimal", "hexadecimal", "roman numerals", "number to words", "random number generator", "even odd", "multiplication table", "percentage", "statistics"],
+    "purpose": "Best suited to scientific calculations and exploring number properties, conversions and other everyday maths tools."
+  }
 ];
     const APP_ASSETS = {
       'minecraft-website': {icon:'assets/minecraftwebsiteicon.png', shots:['assets/minecraftwebsite1.png','assets/minecraftwebsite2.png']},
@@ -1351,6 +1417,31 @@
       return `<div class="${className}" aria-hidden="true"><img src="${asset.icon}" alt="" loading="lazy" onerror="this.parentElement.classList.add('missing-icon');this.remove()"><span class="icon-fallback">${fallback}</span></div>`;
     }
     const NEWS = [
+  {
+    "date": "13-12-2026 • New productivity app · App 22",
+    "title": "📚 DocHub joins MirOne — your document workspace",
+    "body": "DocHub has joined the MirOne catalogue as app number 22. It brings an offline-first document workspace for organising files and working with supported document formats, with an optional encrypted Secure Vault for selected files.",
+    "subhead": "What to explore:",
+    "points": [
+      "Organise documents in a local Library and access supported file types.",
+      "Edit supported Office and text documents in the browser; PDFs use the browser viewer in this build.",
+      "Optionally protect selected files in the encrypted Secure Vault. Normal Library use does not require a PIN or password."
+    ],
+    "link": {"label": "Open DocHub", "url": "https://supermanmubashir-png.github.io/DocHub/"}
+  },
+  {
+    "date": "13-12-2026 • New number toolkit · App 23",
+    "title": "🔢 NumberLab joins MirOne — 40+ number tools",
+    "body": "NumberLab has joined MirOne as app number 23: a lightweight scientific calculator and number toolkit for calculations, conversions and exploring number properties.",
+    "subhead": "What to explore:",
+    "points": [
+      "Use a scientific calculator with trigonometry, logarithms, roots, powers and more.",
+      "Explore 40+ tools for factors, prime numbers, Fibonacci, percentages, number-to-words and other number tasks.",
+      "Convert number bases, generate random integers, and keep local history and favourites."
+    ],
+    "link": {"label": "Open NumberLab", "url": "https://supermanmubashir-png.github.io/NumberLab"}
+  },
+
   {
     "date": "13-12-2026 • Massive upgrade",
     "title": "🚀 MirOne 4.1.3 — A completely customisable ecosystem",
@@ -1725,6 +1816,8 @@
       "troll-devil": "Troll Devil is a browser game in MirOne's Games category, presented as a playful, challenge-focused experience. Its live destination contains the game's actual mechanics.",
       "calculator": "Calculator is a dedicated browser-based calculation utility in the MirOne catalogue.",
       "67": "67 is Shayaan’s favourite number, presented as a playful countdown and reveal experience."
+          "dochub": "DocHub is an offline-first document workspace. Its local Library helps organise documents, and supported Office and text formats can be edited in the browser. The optional Secure Vault encrypts selected files; ordinary Library use does not require a PIN or password.",
+      "numberlab": "NumberLab is a lightweight number toolkit with a scientific calculator and more than 40 tools. It covers number properties, factors, conversions, random number generation and calculation history." 
     };
 
     const APP_FEATURES = {
@@ -1749,7 +1842,35 @@
       "calculator": ["Dedicated calculator utility", "Perform calculations in the browser", "Open directly from the MirOne catalogue"],
       "67": ["Shayaan’s favourite number", "A playful number-themed reveal experience", "Countdown and reveal presentation"],
       "minecraft-website": ["Minecraft-themed website experience", "Discoverable from MirOne Games", "Direct launch to the live website"]
+          "dochub": ["Local document Library", "Supported Office and text document editing", "PDF viewing", "Optional encrypted Secure Vault for selected files", "Encrypted Vault backup export"],
+      "numberlab": ["Scientific calculator with advanced operations", "40+ number tools", "Binary, octal, decimal and hexadecimal conversion", "Roman numerals and scientific notation", "Random number generator with filters", "Local calculation history, favourites and JSON export"]
     };
+
+    
+    const MILESTONES = [
+      {count:3,project:"MirCodeStudio",date:"09 Aug 2026",version:"Initial repository build · no version label",title:"The first three apps",description:"MirCodeStudio starts with QURAAN-PRO, Smart Notes and Windows 12.",apps:[["📖","QURAAN-PRO"],["📝","Smart Notes"],["💻","Windows 12"]]},
+      {count:4,project:"MirCodeStudio",date:"09 Aug 2026",version:"Early development build · no version label",title:"Speedometer joins",description:"The catalogue expands with a dedicated travel-speed experience.",apps:[["🏎️","Speedometer"]]},
+      {count:5,project:"MirCodeStudio",date:"04 Oct 2026",version:"Version not recorded for this milestone",title:"Speedometer+ arrives",description:"An advanced speed and travel telemetry companion joins the studio collection.",apps:[["🚀","Speedometer+"]]},
+      {count:6,project:"MirCodeStudio",date:"08 Oct 2026",version:"Version not recorded for this milestone",title:"AyahAI joins the ecosystem",description:"A Quran- and Islamic-topic focused assistant joins the growing collection.",apps:[["🤖","AyahAI"]]},
+      {count:7,project:"MirCodeStudio",date:"12 Oct 2026",version:"Version not recorded for this milestone",title:"UtiliX launches",description:"UtiliX adds a general-purpose assistant experience to the studio.",apps:[["⚡","UtiliX"]]},
+      {count:8,project:"MirCodeStudio",date:"18 Oct 2026",version:"Version not recorded for this milestone",title:"SyncBee launches",description:"Messaging and file sharing expand the MirCodeStudio ecosystem.",apps:[["💬","SyncBee"]]},
+      {count:9,project:"MirCodeStudio",date:"24 Oct 2026",version:"Version not recorded for this milestone",title:"Noor Al Quran launches",description:"An advanced Quran reading experience joins the catalogue.",apps:[["🌙","Noor Al Quran"]]},
+      {count:10,project:"MirCodeStudio",date:"25 Oct 2026",version:"Version not recorded for this milestone",title:"Quran Hub launches",description:"Seven Quran-reader experiences are brought together in one destination.",apps:[["🕋","Quran Hub"]]},
+      {count:11,project:"MirCodeStudio",date:"25–30 Oct 2026",version:"Later archived Studio build: 3.5.1",title:"MirCodeStudio reaches 11 apps",description:"The MirCodeStudio archive records its 11-app milestone. The MirOS launch announcement is dated 30 October. This is the endpoint of MirCodeStudio's app-count history in this timeline.",apps:[["🖥️","MirOS"],["💬","SyncBee"],["⚡","UtiliX"],["🤖","AyahAI"],["📖","Quran Reader+"],["🕋","Quran Hub"],["🌙","Noor Al Quran"],["📝","Smart Notes"],["💻","Windows 12"],["🏎️","Speedometer"],["🚀","Speedometer+"]]},
+      {count:11,project:"MirOne",date:"02 Dec 2026",version:"MirOne 2.0.0",title:"MirOne succeeds MirCodeStudio",description:"MirOne begins with the 11-app collection and a new unified discovery and launch experience.",apps:[["🖥️","MirOS"],["💬","SyncBee"],["⚡","UtiliX"],["🤖","AyahAI"],["📖","Quran Reader+"],["🕋","Quran Hub"],["🌙","Noor Al Quran"],["📝","Smart Notes"],["💻","Windows 12"],["🏎️","Speedometer"],["🚀","Speedometer+"]]},
+      {count:12,project:"MirOne",date:"06 Dec 2026",version:"MirOne 2.5.0",title:"Filics joins",description:"A combined file explorer and gallery joins MirOne.",apps:[["📁","Filics"]]},
+      {count:13,project:"MirOne",date:"06 Dec 2026",version:"MirOne 2.5.0",title:"Camera joins",description:"A dedicated mobile photography and video experience joins the collection.",apps:[["📷","Camera"]]},
+      {count:14,project:"MirOne",date:"06 Dec 2026",version:"MirOne 2.5.0",title:"Compass joins",description:"Direction finding and Qibla tools become part of MirOne.",apps:[["🧭","Compass"]]},
+      {count:15,project:"MirOne",date:"06 Dec 2026",version:"MirOne 2.5.0",title:"Flashlight joins",description:"A customisable torch and screen-light utility joins the catalogue.",apps:[["🔦","Flashlight"]]},
+      {count:16,project:"MirOne",date:"06 Dec 2026",version:"MirOne 2.5.0",title:"Clock joins",description:"Alarms, timers and stopwatch tools expand the everyday utility collection.",apps:[["🕒","Clock"]]},
+      {count:17,project:"MirOne",date:"07 Dec 2026",version:"MirOne 2.6.0–2.7.0",title:"Real Life Simulator joins",description:"The MirOne Games collection grows with a life-simulation experience.",apps:[["🎮","Real Life Simulator"]]},
+      {count:18,project:"MirOne",date:"07 Dec 2026",version:"MirOne 2.6.0–2.7.0",title:"Troll Devil joins",description:"A playful challenge-focused browser game joins the catalogue.",apps:[["👾","Troll Devil"]]},
+      {count:19,project:"MirOne",date:"07 Dec 2026",version:"MirOne 2.6.0–2.7.0",title:"Calculator joins",description:"A dedicated calculation utility becomes part of MirOne.",apps:[["🧮","Calculator"]]},
+      {count:20,project:"MirOne",date:"07 Dec 2026",version:"MirOne 3.0.0",title:"Minecraft Website joins — 20 apps",description:"Minecraft Website becomes app number 20 and the ecosystem marks its 20-app milestone.",apps:[["⛏️","Minecraft Website"]]},
+      {count:21,project:"MirOne",date:"11 Dec 2026",version:"MirOne 3.1.0",title:"67 joins — 21 apps",description:"The playful 67 reveal experience joins the MirOne Games collection.",apps:[["🔢","67"]]},
+      {count:22,project:"MirOne",date:"13 Dec 2026",version:"MirOne 4.1.4",title:"DocHub joins — 22 apps",description:"A document workspace arrives, with support for organising files and an optional encrypted Secure Vault.",apps:[["📚","DocHub"]]},
+      {count:23,project:"MirOne",date:"13 Dec 2026",version:"MirOne 4.1.4",title:"NumberLab joins — 23 apps",description:"A scientific calculator and 40+ number tools make NumberLab the 23rd MirOne app.",apps:[["🔢","NumberLab"]]}
+    ];
 
     const THEMES = [
       ['light','Light','#edf3fb','#ffffff','#5279dc'],['dark','Dark','#111827','#273246','#8da9ff'],['emerald','Emerald','#d9f0e5','#f6fff9','#138b68'],['gold','Gold','#efe2c5','#fff9e9','#ad812d'],['ocean','Ocean','#dceef8','#f8fdff','#167cae'],['violet','Violet','#e9e1f7','#fcf9ff','#7956ba'],['rose','Rose','#f5dfe8','#fff8fb','#c45c86'],['crimson','Crimson','#f2dce0','#fff8f9','#ba4358'],['sunset','Sunset','#f7e2d2','#fff9f3','#cb6a35'],['arctic','Arctic','#e1f1f7','#fbfeff','#4e91b5'],['amoled','AMOLED','#000000','#171a21','#8eacff'],['aurora','Aurora','#e8eafa','#f7f2fb','#7a72d7'],['midnight','Midnight','#10172a','#202d49','#8ba7ff'],['mint','Mint','#dff6ec','#f7fffb','#169b75'],['lavender','Lavender','#eee7fb','#fcfaff','#8b6bd1'],['coral','Coral','#ffebe4','#fffaf7','#df765d'],['graphite','Graphite','#252a33','#353d49','#c0cad8'],['sapphire','Sapphire','#e4edff','#f8faff','#326bd6']
@@ -1764,14 +1885,25 @@
     let favorites=safeParse(FAV,[]);if(!Array.isArray(favorites))favorites=[];
     let recent=safeParse(RECENT,[]);if(!Array.isArray(recent))recent=[];
     let activeFilter='all';let favOnly=false;let sortMode='created-newest';let toastTimer;
-    const CREATED_ORDER=['minecraft-website','quran-reader-plus','smart-notes','windows-12','speedometer','ayah-ai','speedometer-plus','utilix','syncbee','noor-al-quran','quran-hub','miros','filics','camera','compass','clock','flashlight','calculator','troll-devil','real-life-simulator','67'];
+    const CREATED_ORDER=['minecraft-website','quran-reader-plus','smart-notes','windows-12','speedometer','ayah-ai','speedometer-plus','utilix','syncbee','noor-al-quran','quran-hub','miros','filics','camera','compass','clock','flashlight','calculator','troll-devil','real-life-simulator','67','dochub','numberlab'];
     const OPEN_STATS_KEY='mirone.openStats.v1';let openStats=safeParse(OPEN_STATS_KEY,{});if(!openStats||typeof openStats!=='object'||Array.isArray(openStats))openStats={};
     const $=id=>document.getElementById(id);
     const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+    let activeMilestoneFilter='all';
+    function renderMilestones(filter=activeMilestoneFilter){
+      activeMilestoneFilter=filter;
+      document.querySelectorAll('[data-milestone-filter]').forEach(button=>button.classList.toggle('active',button.dataset.milestoneFilter===filter));
+      const items=MILESTONES.filter(item=>filter==='all'||item.project===filter);
+      $('milestonesList').innerHTML=items.map(item=>'<div class="milestone-item"><span class="milestone-node" aria-hidden="true"></span><article class="glass-card milestone-card"><div class="milestone-meta"><span class="milestone-count">'+item.count+' apps</span><span class="milestone-project">'+esc(item.project)+'</span><time class="milestone-date">'+esc(item.date)+'</time></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.description)+'</p><div class="milestone-apps">'+item.apps.map(app=>'<span class="milestone-app-pill"><span>'+esc(app[0])+'</span>'+esc(app[1])+'</span>').join('')+'</div><div class="milestone-version">Version: '+esc(item.version)+'</div></article></div>').join('')||'<div class="glass-card milestone-empty">No milestones in this view.</div>';
+    }
+    $('openMilestones').addEventListener('click',()=>{$('aboutHero').hidden=true;$('milestonesLaunch').hidden=true;$('aboutContent').hidden=true;$('milestonesPage').hidden=false;renderMilestones('all');document.title='Milestones · MirOne 4.1.4';window.scrollTo({top:0,behavior:'smooth'})});
+    $('backFromMilestones').addEventListener('click',()=>{$('milestonesPage').hidden=true;$('aboutHero').hidden=false;$('milestonesLaunch').hidden=false;$('aboutContent').hidden=false;document.title='About · MirOne 4.1.4';window.scrollTo({top:0,behavior:'smooth'})});
+    document.querySelectorAll('[data-milestone-filter]').forEach(button=>button.addEventListener('click',()=>renderMilestones(button.dataset.milestoneFilter)));
     const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(prefs));localStorage.setItem(FAV,JSON.stringify(favorites));localStorage.setItem(RECENT,JSON.stringify(recent));localStorage.setItem(OPEN_STATS_KEY,JSON.stringify(openStats));if(typeof window.__mironeSaveAccount==='function')window.__mironeSaveAccount()}catch{showToast('This browser could not save the setting.')}};
     function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
     function vibrate(){if(prefs.haptics&&'vibrate'in navigator)navigator.vibrate(10)}
-    function setPage(page){if(page==='ask')page='home';if(!['home','explore','settings','about'].includes(page))page='home';if(prefs.rememberTab){try{localStorage.setItem('mirone.lastTab.v1',page)}catch{}}const nextPage=$('page-'+page);const changed=!!nextPage&&!nextPage.classList.contains('active');document.querySelectorAll('.page').forEach(el=>{el.classList.toggle('active',el===nextPage);el.classList.remove('page-animate')});if(changed&&nextPage&&prefs.motionEnabled&&!prefs.simpleMode&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){void nextPage.offsetWidth;nextPage.classList.add('page-animate')}document.querySelectorAll('.nav-item').forEach(el=>{const active=el.dataset.tab===page;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.title=(page==='home'?'MirOne 4.1.3':page[0].toUpperCase()+page.slice(1)+' · MirOne');window.scrollTo({top:0,behavior:prefs.motionEnabled?'smooth':'auto'});if(page==='settings')syncSettingsUI();if(page==='explore')setExploreTab(prefs.exploreDefaultTab||'apps');}
+    function setPage(page){if(page==='ask')page='home';if(!['home','explore','settings','about'].includes(page))page='home';if(prefs.rememberTab){try{localStorage.setItem('mirone.lastTab.v1',page)}catch{}}const nextPage=$('page-'+page);const changed=!!nextPage&&!nextPage.classList.contains('active');document.querySelectorAll('.page').forEach(el=>{el.classList.toggle('active',el===nextPage);el.classList.remove('page-animate')});if(changed&&nextPage&&prefs.motionEnabled&&!prefs.simpleMode&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){void nextPage.offsetWidth;nextPage.classList.add('page-animate')}document.querySelectorAll('.nav-item').forEach(el=>{const active=el.dataset.tab===page;el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.title=(page==='home'?'MirOne 4.1.4':page[0].toUpperCase()+page.slice(1)+' · MirOne');window.scrollTo({top:0,behavior:prefs.motionEnabled?'smooth':'auto'});if(page==='settings')syncSettingsUI();if(page==='explore')setExploreTab(prefs.exploreDefaultTab||'apps');}
     document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{vibrate();setPage(btn.dataset.tab)}));
     document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>setPage(btn.dataset.go)));
     $('headerSearch').addEventListener('click',()=>{setPage('explore');setExploreTab('apps',true)});
@@ -1836,7 +1968,7 @@
       button.textContent=inTab?'Open app in new tab ↗':'Open app';
       hint.textContent=inTab?'Opens the live app in a new browser tab':'Opens inside MirOne where supported; use the external fallback if blocked';
     }
-    function closeAppDetails(){if(!$('appDetailScreen').classList.contains('open'))return;$('appDetailScreen').classList.remove('open');$('appDetailScreen').setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');document.body.style.overflow='';document.title='MirOne 4.1.3 — Your connected ecosystem';activeDetailId=null;window.scrollTo({top:detailReturnScroll,behavior:prefs.motionEnabled?'smooth':'auto'})}
+    function closeAppDetails(){if(!$('appDetailScreen').classList.contains('open'))return;$('appDetailScreen').classList.remove('open');$('appDetailScreen').setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');document.body.style.overflow='';document.title='MirOne 4.1.4 — Your connected ecosystem';activeDetailId=null;window.scrollTo({top:detailReturnScroll,behavior:prefs.motionEnabled?'smooth':'auto'})}
     function recordOpen(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,20);const previous=openStats[id]||{count:0};openStats[id]={count:(previous.count||0)+1,lastOpened:new Date().toISOString()};persist();renderApps();vibrate()}
     function openAppExternal(id){const app=APPS.find(a=>a.id===id);if(!app)return;const opened=window.open(app.url,'_blank');if(!opened){showToast('Your browser blocked the new tab. Use the external link in the app workspace.');return}opened.opener=null;recordOpen(id);closeAppDetails();showToast('Opening '+app.name+' in a new tab')}
     function openApp(id,mode=prefs.launchMode){const app=APPS.find(a=>a.id===id);if(!app)return;if(mode==='tab'){openAppExternal(id);return}recordOpen(id);closeAppDetails();$('workspaceTitle').textContent=app.name;$('workspaceExternal').href=app.url;$('appFrame').src=app.url;$('workspace').classList.add('open');document.body.style.overflow='hidden'}
@@ -2000,7 +2132,7 @@
     settingsPanels.privacy.querySelector('.settings-panel-content').innerHTML=
       '<section class="glass-card settings-card settings-info-card"><h3>Privacy overview</h3><p class="settings-desc">MirOne keeps its local profile, favourites, browsing history and appearance preferences in this browser on this device. MirOne does not provide a central account server or sync these profiles to other devices.</p><div class="setting-row"><div class="setting-info"><strong>Local account storage</strong><span>Each profile has its own preferences, favourites and recent-app history on this device.</span></div><span class="settings-status">On device</span></div><div class="setting-row"><div class="setting-info"><strong>App permissions</strong><span>MirOne launches other websites but does not control their permissions or privacy practices. Review permissions and data handling inside each destination app.</span></div></div><div class="setting-row"><div class="setting-info"><strong>Browser controls</strong><span>You can clear MirOne site data through your browser settings. This also removes local profiles and saved preferences unless you export a backup first.</span></div></div></section>';
     settingsPanels.about.querySelector('.settings-panel-content').innerHTML=
-      '<section class="glass-card settings-card settings-info-card"><h3>MirOne 4.1.3</h3><p class="settings-desc">One connected ecosystem. Discover apps, explore news and customise your experience.</p><div class="setting-row"><div class="setting-info"><strong>Current version</strong><span>4.1.3 · Massive Home customisation upgrade</span></div><span class="settings-status">Current</span></div><div class="settings-support-links"><a href="https://github.com/supermanmubashir-png/MirOne/commits/main" target="_blank" rel="noopener noreferrer">Changelog & updates ↗</a><a href="https://github.com/supermanmubashir-png/MirOne" target="_blank" rel="noopener noreferrer">MirOne project on GitHub ↗</a><a href="https://github.com/supermanmubashir-png/MirOne/blob/main/readme.md" target="_blank" rel="noopener noreferrer">Help & project guide ↗</a></div></section>';
+      '<section class="glass-card settings-card settings-info-card"><h3>MirOne 4.1.4</h3><p class="settings-desc">One connected ecosystem. Discover apps, explore news and customise your experience.</p><div class="setting-row"><div class="setting-info"><strong>Current version</strong><span>4.1.4 · Catalogue & Milestones update</span></div><span class="settings-status">Current</span></div><div class="settings-support-links"><a href="https://github.com/supermanmubashir-png/MirOne/commits/main" target="_blank" rel="noopener noreferrer">Changelog & updates ↗</a><a href="https://github.com/supermanmubashir-png/MirOne" target="_blank" rel="noopener noreferrer">MirOne project on GitHub ↗</a><a href="https://github.com/supermanmubashir-png/MirOne/blob/main/readme.md" target="_blank" rel="noopener noreferrer">Help & project guide ↗</a></div></section>';
     // Extra settings pages: each control writes to the active local account's preference snapshot.
     const EXTRA_SETTINGS={
       explore:{groups:[
