@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mirone-shell-v4.2.3-connected-ecosystem';
+const CACHE_NAME = 'mirone-shell-v4.2.3-widget-repair-2';
 const CORE_FILES = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
