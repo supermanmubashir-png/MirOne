@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f7fb">
-  <meta name="description" content="MirOne 4.2.3 — a 23-app ecosystem with a removable Home dashboard and a redesigned hero panel.">
+  <meta name="description" content="MirOne 4.2.3 — a 24-app ecosystem with a removable Home dashboard and a redesigned hero panel.">
   <title>MirOne 4.2.3 — One Connected Ecosystem</title>
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -1382,6 +1382,20 @@
     "keywords": ["numberlab", "number lab", "number tools", "number toolkit", "scientific calculator", "calculator", "math", "mathematics", "trigonometry", "logarithms", "factorial", "prime number", "prime numbers", "composite numbers", "factors", "prime factorization", "prime factorisation", "GCD", "LCM", "Fibonacci", "binary", "octal", "decimal", "hexadecimal", "roman numerals", "number to words", "random number generator", "even odd", "multiplication table", "percentage", "statistics"],
     "purpose": "Best suited to scientific calculations and exploring number properties, conversions and other everyday maths tools."
   }
+,
+  {
+    "id": "stomach-fight",
+    "name": "Stomach Fight",
+    "url": "https://supermanmubashir-png.github.io/StomachFight/",
+    "repo": "https://github.com/supermanmubashir-png/StomachFight",
+    "icon": "🥊",
+    "description": "A story-driven browser fighting game with a 200-level progression, major boss events and unlockable rewards.",
+    "category": "games",
+    "categories": ["games"],
+    "tags": ["fighting game", "200 levels", "boss battles", "costume collection", "combo system", "crowd reactions", "destructible environments", "finisher animations", "boss gallery", "story cutscenes", "keyboard controls", "saved progress"],
+    "keywords": ["stomach fight", "stomachfight", "fighting game", "browser fighting game", "bilal", "200 levels", "boss battles", "costumes", "combos"],
+    "purpose": "Best suited to playing a story-driven fighting game with level progression, boss challenges and unlockable costumes."
+  }
 ];
     const APP_ASSETS = {
       'minecraft-website': {icon:'assets/minecraftwebsiteicon.png', shots:['assets/minecraftwebsite1.png','assets/minecraftwebsite2.png']},
@@ -1412,6 +1426,18 @@
       return `<div class="${className}" aria-hidden="true"><img src="${asset.icon}" alt="" loading="lazy" onerror="this.parentElement.classList.add('missing-icon');this.remove()"><span class="icon-fallback">${fallback}</span></div>`;
     }
     const NEWS = [
+  {
+    "date": "16-12-2026 • New game · App 24",
+    "title": "🥊 Stomach Fight joins MirOne Games",
+    "body": "Stomach Fight has joined the MirOne Games collection as app number 24. Explore its story-driven progression, take on major boss events, unlock costumes and discover its extra game features. View Stomach Fight in MirOne to open its app profile and find the game and repository links.",
+    "subhead": "What to explore:",
+    "points": [
+      "Progress through up to 200 levels, with major boss events at levels 50 and 100.",
+      "Unlock costumes and explore the combo system, crowd reactions and destructible environments.",
+      "Discover finisher animations, the boss gallery, story cutscenes, keyboard controls and saved progress."
+    ],
+    "link": {"label": "View Stomach Fight in MirOne", "url": "https://supermanmubashir-png.github.io/MirOne/?StomachFight"}
+  },
   {
     "date": "13-12-2026 • New productivity app · App 22",
     "title": "📚 DocHub joins MirOne — your document workspace",
@@ -1880,7 +1906,7 @@
     let favorites=safeParse(FAV,[]);if(!Array.isArray(favorites))favorites=[];
     let recent=safeParse(RECENT,[]);if(!Array.isArray(recent))recent=[];
     let activeFilter='all';let favOnly=false;let sortMode='created-newest';let toastTimer;
-    const CREATED_ORDER=['minecraft-website','quran-reader-plus','smart-notes','windows-12','speedometer','ayah-ai','speedometer-plus','utilix','syncbee','noor-al-quran','quran-hub','miros','filics','camera','compass','clock','flashlight','calculator','troll-devil','real-life-simulator','67','dochub','numberlab'];
+    const CREATED_ORDER=['minecraft-website','quran-reader-plus','smart-notes','windows-12','speedometer','ayah-ai','speedometer-plus','utilix','syncbee','noor-al-quran','quran-hub','miros','filics','camera','compass','clock','flashlight','calculator','troll-devil','real-life-simulator','67','dochub','numberlab','stomach-fight'];
     const OPEN_STATS_KEY='mirone.openStats.v1';let openStats=safeParse(OPEN_STATS_KEY,{});if(!openStats||typeof openStats!=='object'||Array.isArray(openStats))openStats={};
     const $=id=>document.getElementById(id);
     const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
